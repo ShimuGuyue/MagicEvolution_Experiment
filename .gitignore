@@ -1,16 +1,16 @@
 # Build files
-.build/
+/.build/
 
 # IDE settings
-.vscode/
-*.code-workspace
+/.vscode/
+/*.code-workspace
 
 # AGENTS
-AGENTS/
-AGENTS.md
+/AGENTS/
+/AGENTS.md
 
 # Assets
-assets/
+/assets/
 
 # CMake Presets
-CMakePresets.json
+/CMakePresets.json

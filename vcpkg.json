@@ -1,0 +1,11 @@
+{
+  "name": "magicevolution-experiment",
+  "version-string": "0.1.0",
+  "description": "组合编程玩法的类幸存者游戏",
+  "builtin-baseline": "908da3a305a0a8028d9602ab241b433652b3df69",
+  "dependencies": [
+    "sfml",
+    "spdlog",
+    "yaml-cpp"
+  ]
+}

@@ -1,0 +1,50 @@
+cmake_minimum_required(VERSION 3.20)
+
+project(MagicEvolution_Experiment LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# 依赖全部由 vcpkg.json 清单提供
+find_package(SFML 3 CONFIG REQUIRED COMPONENTS Graphics Window Audio System)
+find_package(spdlog CONFIG REQUIRED)
+find_package(yaml-cpp CONFIG REQUIRED)
+
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+)
+
+target_include_directories(${PROJECT_NAME}
+    PRIVATE
+        src
+)
+
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        SFML::Graphics
+        SFML::Window
+        SFML::Audio
+        SFML::System
+        spdlog::spdlog
+        yaml-cpp::yaml-cpp
+)
+
+# 资源随可执行文件分发：运行时按 exe 路径复制 assets/ 与 conf/ 目录。
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
+    COMMENT "复制 assets/ 到可执行文件所在目录"
+)
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/conf"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/conf"
+    COMMENT "复制 conf/ 到可执行文件所在目录"
+)
+
+# 交叉编译产物需在干净的 Windows 上直接运行：静态链接 libstdc++/libgcc/libwinpthread
+if(MINGW)
+    target_link_options(${PROJECT_NAME} PRIVATE -static)
+endif()

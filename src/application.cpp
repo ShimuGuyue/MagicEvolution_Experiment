@@ -6,16 +6,21 @@
 
 #include <memory>
 #include <optional>
+#include <windows.h>
 
 #include <SFML/Graphics/View.hpp>
 #include <SFML/Window/Event.hpp>
+#include <SFML/Window/WindowEnums.hpp>
 
 #include "page/game_page.hpp"
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
 
 Application::Application()
-    : m_window({sf::VideoMode{WindowSize}, "MagicEvolution_Experiment"})
+    : m_window(
+        {sf::VideoMode{WindowSize},
+        "MagicEvolution_Experiment", sf::Style::Titlebar | sf::Style::Close}
+      )
     , m_page(std::make_unique<page::HomePage>())
 { }
 

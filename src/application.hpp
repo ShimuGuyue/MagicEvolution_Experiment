@@ -11,7 +11,7 @@
 
 #include "page/page.hpp"
 
-inline constexpr sf::Vector2u WindowSize{800, 600}; ///< 窗口大小。
+inline constexpr sf::Vector2u WindowSize{2560, 1440}; ///< 窗口大小。
 
 /**
  * @class Application

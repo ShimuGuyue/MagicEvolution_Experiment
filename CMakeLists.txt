@@ -16,10 +16,11 @@ add_executable(${PROJECT_NAME}
     src/application.cpp
     src/conf/conf.cpp
     src/conf/font/ui_font.cpp
-    src/window/window.cpp
-    src/window/home_window.cpp
-    src/window/game_window.cpp
-    src/window/settings_window.cpp
+    src/game/magic/staff.cpp
+    src/page/page.cpp
+    src/page/home_page.cpp
+    src/page/game_page.cpp
+    src/page/settings_page.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

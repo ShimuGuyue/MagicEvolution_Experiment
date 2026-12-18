@@ -1,22 +1,17 @@
 /**
- * @file window/home_window.cpp
+ * @file page/home_page.cpp
  */
 
-#include "window/home_window.hpp"
-
-#include <memory>
-#include <utility>
+#include "page/home_page.hpp"
 
 #include <SFML/Window/Mouse.hpp>
 
 #include "conf/font/ui_font.hpp"
-#include "window/game_window.hpp"
-#include "window/settings_window.hpp"
 
-namespace window
+namespace page
 {
 
-HomeWindow::HomeWindow()
+HomePage::HomePage()
     : m_start_button   ({conf::font::ui_font(), U"开始游戏", 32})
     , m_settings_button({conf::font::ui_font(), U"设置",     32})
     , m_quit_button    ({conf::font::ui_font(), U"退出游戏", 32})
@@ -26,33 +21,10 @@ HomeWindow::HomeWindow()
     m_quit_button.    setPosition({336.0f, 380.0f});
 }
 
-HomeWindow::HomeWindow(sf::RenderWindow&& window) : HomeWindow()
-{
-    m_window = std::move(window);
-}
-
-void HomeWindow::update()
+void HomePage::update()
 { }
 
-auto HomeWindow::handle_action() -> std::unique_ptr<Window>
-{
-    switch (take_action())
-    {
-    case WindowAction::OpenGame:
-        return std::make_unique<GameWindow>(std::move(m_window));
-    case WindowAction::OpenSettings:
-        return std::make_unique<SettingsWindow>(std::move(m_window));
-    case WindowAction::Quit:
-        close();
-        return nullptr;
-    case WindowAction::None:
-        return nullptr;
-    }
-
-    return nullptr;
-}
-
-void HomeWindow::process_event(const sf::Event& event)
+void HomePage::process_event(const sf::Event& event)
 {
     const auto* mouse_event = event.getIf<sf::Event::MouseButtonPressed>();
     if (mouse_event == nullptr || mouse_event->button != sf::Mouse::Button::Left)
@@ -63,14 +35,14 @@ void HomeWindow::process_event(const sf::Event& event)
         static_cast<float>(mouse_event->position.y)
     };
     if (m_start_button.getGlobalBounds().contains(mouse_position))
-        set_action(WindowAction::OpenGame);
+        set_action(PageAction::OpenGame);
     else if (m_settings_button.getGlobalBounds().contains(mouse_position))
-        set_action(WindowAction::OpenSettings);
+        set_action(PageAction::OpenSettings);
     else if (m_quit_button.getGlobalBounds().contains(mouse_position))
-        set_action(WindowAction::Quit);
+        set_action(PageAction::Quit);
 }
 
-void HomeWindow::render_content(sf::RenderWindow& window)
+void HomePage::render(sf::RenderWindow& window) const
 {
     window.draw(m_start_button);
     window.draw(m_settings_button);

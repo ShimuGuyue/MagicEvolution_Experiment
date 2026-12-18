@@ -5,6 +5,7 @@
 #pragma once
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <SFML/Window/Event.hpp>
 
 /**
@@ -58,6 +59,12 @@ public:
      * @param event 待处理的事件。
      */
     virtual void process_event(const sf::Event& event) = 0;
+
+    /**
+     * @brief 根据窗口大小重新布局页面内容。
+     * @param window_size 窗口大小。
+     */
+    virtual void resize(sf::Vector2u window_size) = 0;
 
     /**
      * @brief 渲染页面内容。

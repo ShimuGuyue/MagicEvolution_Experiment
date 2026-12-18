@@ -36,6 +36,8 @@ public:
 
     void process_event(const sf::Event& event) override;
 
+    void resize(sf::Vector2u window_size) override;
+
     void render(sf::RenderWindow& window) const override;
 
 };

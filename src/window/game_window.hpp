@@ -32,6 +32,12 @@ public:
      */
     GameWindow();
 
+    /**
+     * @brief 使用已有窗口构造游戏窗口。
+     * @param window 已有的 SFML 窗口。
+     */
+    explicit GameWindow(sf::RenderWindow&& window);
+
     void update() override;
 
     [[nodiscard]] auto handle_action() -> std::unique_ptr<Window> override;

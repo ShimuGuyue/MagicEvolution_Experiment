@@ -32,6 +32,12 @@ public:
      */
     SettingsWindow();
 
+    /**
+     * @brief 使用已有窗口构建设置窗口。
+     * @param window 已有的 SFML 窗口。
+     */
+    explicit SettingsWindow(sf::RenderWindow&& window);
+
     void update() override;
 
     [[nodiscard]] auto handle_action() -> std::unique_ptr<Window> override;

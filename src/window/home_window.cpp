@@ -5,6 +5,7 @@
 #include "window/home_window.hpp"
 
 #include <memory>
+#include <utility>
 
 #include <SFML/Window/Mouse.hpp>
 
@@ -25,6 +26,17 @@ HomeWindow::HomeWindow()
     m_quit_button.    setPosition({336.0f, 380.0f});
 }
 
+HomeWindow::HomeWindow(sf::RenderWindow&& window)
+    : Window{std::move(window)}
+    , m_start_button   ({conf::font::ui_font(), U"开始游戏", 32})
+    , m_settings_button({conf::font::ui_font(), U"设置",     32})
+    , m_quit_button    ({conf::font::ui_font(), U"退出游戏", 32})
+{
+    m_start_button.   setPosition({336.0f, 220.0f});
+    m_settings_button.setPosition({368.0f, 300.0f});
+    m_quit_button.    setPosition({336.0f, 380.0f});
+}
+
 void HomeWindow::update()
 { }
 
@@ -33,9 +45,9 @@ auto HomeWindow::handle_action() -> std::unique_ptr<Window>
     switch (take_action())
     {
     case WindowAction::OpenGame:
-        return std::make_unique<GameWindow>();
+        return std::make_unique<GameWindow>(std::move(m_window));
     case WindowAction::OpenSettings:
-        return std::make_unique<SettingsWindow>();
+        return std::make_unique<SettingsWindow>(std::move(m_window));
     case WindowAction::Quit:
         close();
         return nullptr;

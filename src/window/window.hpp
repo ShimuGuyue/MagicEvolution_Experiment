@@ -34,8 +34,10 @@ enum class WindowAction
  */
 class Window
 {
-private:
+protected:
     sf::RenderWindow m_window; ///< SFML 窗口。
+
+private:
     WindowAction m_action; ///< 待处理动作。
 
 public:
@@ -43,6 +45,12 @@ public:
      * @brief 构造窗口。
      */
     Window();
+
+    /**
+     * @brief 使用已有窗口构造。
+     * @param window 已有的 SFML 窗口。
+     */
+    explicit Window(sf::RenderWindow&& window);
 
     /**
      * @brief 析构窗口。

@@ -34,6 +34,12 @@ public:
      */
     HomeWindow();
 
+    /**
+     * @brief 使用已有窗口构造主页窗口。
+     * @param window 已有的 SFML 窗口。
+     */
+    explicit HomeWindow(sf::RenderWindow&& window);
+
     void update() override;
 
     [[nodiscard]] auto handle_action() -> std::unique_ptr<Window> override;

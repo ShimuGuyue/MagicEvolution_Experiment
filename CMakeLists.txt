@@ -13,6 +13,7 @@ find_package(yaml-cpp CONFIG REQUIRED)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
+    src/application.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

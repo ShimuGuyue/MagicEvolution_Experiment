@@ -1,6 +1,17 @@
-#include <iostream>
+/**
+ * @file main.cpp
+ */
+
+#include "application.hpp"
 
 auto main() -> int
 {
-    std::cout << "Hello MagicEvolution Experiment！" << std::endl;
+    Application app;
+
+    while (app.is_running())
+    {
+        app.process_events();
+        app.update();
+        app.render();
+    }
 }

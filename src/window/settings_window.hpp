@@ -4,6 +4,10 @@
 
 #pragma once
 
+#include <memory>
+
+#include <SFML/Graphics/Text.hpp>
+
 #include "window/window.hpp"
 
 /**
@@ -19,8 +23,18 @@ namespace window
  */
 class SettingsWindow : public Window
 {
+private:
+    sf::Text m_title_text; ///< 页面标题文本。
+
 public:
+    /**
+     * @brief 构建设置窗口。
+     */
+    SettingsWindow();
+
     void update() override;
+
+    [[nodiscard]] auto handle_action() -> std::unique_ptr<Window> override;
 
 protected:
     void process_event(const sf::Event& event) override;

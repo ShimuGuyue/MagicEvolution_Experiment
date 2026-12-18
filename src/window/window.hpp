@@ -23,6 +23,9 @@ namespace window
 enum class WindowAction
 {
     None,
+    OpenGame,
+    OpenSettings,
+    Quit,
 };
 
 /**

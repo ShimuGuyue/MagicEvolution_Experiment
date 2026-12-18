@@ -4,6 +4,10 @@
 
 #pragma once
 
+#include <memory>
+
+#include <SFML/Graphics/Text.hpp>
+
 #include "window/window.hpp"
 
 /**
@@ -19,8 +23,20 @@ namespace window
  */
 class HomeWindow : public Window
 {
+private:
+    sf::Text m_start_button;    ///< 开始游戏按钮。
+    sf::Text m_settings_button; ///< 设置按钮。
+    sf::Text m_quit_button;     ///< 退出游戏按钮。
+
 public:
+    /**
+     * @brief 构造主页窗口。
+     */
+    HomeWindow();
+
     void update() override;
+
+    [[nodiscard]] auto handle_action() -> std::unique_ptr<Window> override;
 
 protected:
     void process_event(const sf::Event& event) override;

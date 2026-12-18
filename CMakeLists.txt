@@ -15,6 +15,9 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
     src/application.cpp
     src/window/window.cpp
+    src/window/home_window.cpp
+    src/window/game_window.cpp
+    src/window/settings_window.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

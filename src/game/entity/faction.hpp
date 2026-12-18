@@ -8,7 +8,7 @@
  * @namespace game::faction
  * @brief 阵营相关类型。
  */
-namespace game::faction
+namespace game::entity
 {
 
 /**

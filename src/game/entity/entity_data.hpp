@@ -21,10 +21,10 @@ namespace game::entity
  */
 struct EntityData
 {
-    sf::Vector2f position;          ///< 位置。
-    float health;                   ///< 当前生命值。
-    float health_max;               ///< 最大生命值。
-    game::faction::Faction faction; ///< 阵营。
+    sf::Vector2f position;         ///< 位置。
+    float health;                  ///< 当前生命值。
+    float health_max;              ///< 最大生命值。
+    game::entity::Faction faction; ///< 阵营。
 };
 
 }

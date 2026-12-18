@@ -4,7 +4,9 @@
 
 #pragma once
 
-#include <SFML/Graphics/RenderWindow.hpp>
+#include <memory>
+
+#include "window/window.hpp"
 
 /**
  * @class Application
@@ -13,7 +15,7 @@
 class Application
 {
 private:
-    sf::RenderWindow m_window; ///< 应用程序窗口。
+    std::unique_ptr<window::Window> m_window; ///< 当前窗口。
 
 public:
     /**

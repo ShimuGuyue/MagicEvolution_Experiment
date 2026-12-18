@@ -4,32 +4,29 @@
 
 #include "application.hpp"
 
-#include <optional>
+#include <memory>
 
-#include <SFML/Window/Event.hpp>
+#include "window/home_window.hpp"
 
-Application::Application() : m_window({sf::VideoMode{{800, 600}}, "MagicEvolution_Experiment"})
+Application::Application() : m_window{std::make_unique<window::HomeWindow>()}
 { }
 
 auto Application::is_running() const -> bool
 {
-    return m_window.isOpen();
+    return m_window->is_running();
 }
 
 void Application::process_events()
 {
-    while (const std::optional event = m_window.pollEvent())
-    {
-        if (event->is<sf::Event::Closed>())
-            m_window.close();
-    }
+    m_window->process_events();
 }
 
 void Application::update()
-{ }
+{
+    m_window->update();
+}
 
 void Application::render()
 {
-    m_window.clear();
-    m_window.display();
+    m_window->render();
 }

@@ -1,0 +1,37 @@
+/**
+ * @file window/window.cpp
+ */
+
+#include "window/window.hpp"
+
+#include <optional>
+
+namespace window
+{
+
+Window::Window() : m_window({sf::VideoMode{{800, 600}}, "MagicEvolution_Experiment"})
+{ }
+
+auto Window::is_running() const -> bool
+{
+    return m_window.isOpen();
+}
+
+void Window::process_events()
+{
+    while (const std::optional<sf::Event> event = m_window.pollEvent())
+    {
+        if (event->is<sf::Event::Closed>())
+            m_window.close();
+        process_event(*event);
+    }
+}
+
+void Window::render()
+{
+    m_window.clear();
+    render_content(m_window);
+    m_window.display();
+}
+
+}

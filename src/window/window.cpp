@@ -15,10 +15,10 @@ Window::Window()
     , m_action(WindowAction::None)
 { }
 
-Window::Window(sf::RenderWindow&& window)
-    : m_window(std::move(window))
-    , m_action(WindowAction::None)
-{ }
+Window::Window(sf::RenderWindow&& window) : Window()
+{
+    m_window = std::move(window);
+}
 
 auto Window::is_running() const -> bool
 {

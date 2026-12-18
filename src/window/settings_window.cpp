@@ -13,16 +13,14 @@ namespace window
 {
 
 SettingsWindow::SettingsWindow()
-    : m_title_text(conf::font::ui_font(), U"设置页面", 36)
+    : m_title_text({conf::font::ui_font(), U"设置页面", 36})
 {
     m_title_text.setPosition({328.0f, 280.0f});
 }
 
-SettingsWindow::SettingsWindow(sf::RenderWindow&& window)
-    : Window(std::move(window))
-    , m_title_text(conf::font::ui_font(), U"设置页面", 36)
+SettingsWindow::SettingsWindow(sf::RenderWindow&& window) : SettingsWindow()
 {
-    m_title_text.setPosition({328.0f, 280.0f});
+    m_window = std::move(window);
 }
 
 void SettingsWindow::update()

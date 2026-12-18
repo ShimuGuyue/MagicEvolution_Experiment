@@ -7,8 +7,11 @@
 #include <memory>
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Vector2.hpp>
 
 #include "page/page.hpp"
+
+inline constexpr sf::Vector2u WindowSize{800, 600}; ///< 窗口大小。
 
 /**
  * @class Application

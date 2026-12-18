@@ -6,6 +6,7 @@
 
 #include <SFML/Window/Mouse.hpp>
 
+#include "application.hpp"
 #include "conf/font/ui_font.hpp"
 
 namespace page
@@ -16,9 +17,22 @@ HomePage::HomePage()
     , m_settings_button({conf::font::ui_font(), U"设置",     32})
     , m_quit_button    ({conf::font::ui_font(), U"退出游戏", 32})
 {
-    m_start_button.   setPosition({336.0f, 220.0f});
-    m_settings_button.setPosition({368.0f, 300.0f});
-    m_quit_button.    setPosition({336.0f, 380.0f});
+    const float center_x = static_cast<float>(WindowSize.x) / 2.0f;
+    const float center_y = static_cast<float>(WindowSize.y) / 2.0f;
+    const float button_spacing = 80.0f;
+
+    m_start_button.setPosition({
+        center_x - m_start_button.getLocalBounds().size.x / 2.0f,
+        center_y - button_spacing
+    });
+    m_settings_button.setPosition({
+        center_x - m_settings_button.getLocalBounds().size.x / 2.0f,
+        center_y
+    });
+    m_quit_button.setPosition({
+        center_x - m_quit_button.getLocalBounds().size.x / 2.0f,
+        center_y + button_spacing
+    });
 }
 
 void HomePage::update()

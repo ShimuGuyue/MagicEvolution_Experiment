@@ -14,7 +14,7 @@
 #include "page/settings_page.hpp"
 
 Application::Application()
-    : m_window({sf::VideoMode{{800, 600}}, "MagicEvolution_Experiment"})
+    : m_window({sf::VideoMode{WindowSize}, "MagicEvolution_Experiment"})
     , m_page(std::make_unique<page::HomePage>())
 { }
 

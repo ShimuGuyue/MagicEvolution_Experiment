@@ -15,6 +15,7 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
     src/application.cpp
     src/conf/conf.cpp
+    src/conf/font/ui_font.cpp
     src/window/window.cpp
     src/window/home_window.cpp
     src/window/game_window.cpp

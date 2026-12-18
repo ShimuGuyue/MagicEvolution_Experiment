@@ -54,6 +54,7 @@ auto executable_path() -> const std::filesystem::path&
 void init_all_conf()
 {
     init_executable_path();
+    conf::font::init_ui_font();
 }
 
 }

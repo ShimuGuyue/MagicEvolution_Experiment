@@ -20,6 +20,7 @@ void init_executable_path();
 
 /**
  * @brief 获取可执行文件路径。
+ * @brief 由 init_executable_path() 保证可执行文件路径可用。
  * @return 可执行文件路径的只读引用。
  */
 [[nodiscard]] auto executable_path() -> const std::filesystem::path&;

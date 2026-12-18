@@ -6,7 +6,9 @@
 
 #include <memory>
 
-#include "window/window.hpp"
+#include <SFML/Graphics/RenderWindow.hpp>
+
+#include "page/page.hpp"
 
 /**
  * @class Application
@@ -15,7 +17,8 @@
 class Application
 {
 private:
-    std::unique_ptr<window::Window> m_window; ///< 当前窗口。
+    sf::RenderWindow m_window;          ///< 应用程序唯一的窗口。
+    std::unique_ptr<page::Page> m_page; ///< 当前页面。
 
 public:
     /**

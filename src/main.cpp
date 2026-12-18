@@ -1,6 +1,20 @@
-#include <iostream>
+/**
+ * @file main.cpp
+ */
+
+#include "application.hpp"
+#include "conf/conf.hpp"
 
 auto main() -> int
 {
-    std::cout << "Hello MagicEvolution Experiment！" << std::endl;
+    conf::init_all_conf();
+
+    Application app;
+
+    while (app.is_running())
+    {
+        app.process_events();
+        app.update();
+        app.render();
+    }
 }

@@ -1,0 +1,50 @@
+/**
+ * @file game/entity/player.hpp
+ */
+
+#pragma once
+
+#include "game/entity/entity_data.hpp"
+
+/**
+ * @namespace game::entity
+ * @brief 实体相关数据。
+ */
+namespace game::entity
+{
+
+/**
+ * @class Player
+ * @brief 玩家类。
+ */
+class Player
+{
+private:
+    EntityData m_data; ///< 玩家实体属性数据。
+
+public:
+    /**
+     * @brief 构造玩家。
+     * @param data 玩家实体属性数据。
+     */
+    explicit Player(EntityData data);
+
+    /**
+     * @brief 获取玩家实体属性数据。
+     * @return 玩家实体属性数据的只读引用。
+     */
+    [[nodiscard]] auto data() const -> const EntityData&;
+
+    /**
+     * @brief 移动。
+     */
+    void move();
+
+    /**
+     * @brief 攻击。
+     */
+    void attack();
+
+};
+
+}

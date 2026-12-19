@@ -16,6 +16,7 @@ add_executable(${PROJECT_NAME}
     src/application.cpp
     src/conf/conf.cpp
     src/conf/font/ui_font.cpp
+    src/game/entity/player.cpp
     src/game/magic/staff.cpp
     src/page/page.cpp
     src/page/home_page.cpp

@@ -4,17 +4,30 @@
 
 #include "page/game_page.hpp"
 
-#include "application.hpp"
-#include "conf/font/ui_font.hpp"
+#include <SFML/Graphics/View.hpp>
+
+#include "game/entity/entity_data.hpp"
+
+namespace
+{
+
+auto create_player_data() -> game::entity::EntityData
+{
+    return {
+        {0.0f, 0.0f},
+        100.0f,
+        100.0f,
+        game::entity::Faction::Human
+    };
+}
+
+}
 
 namespace page
 {
 
-GamePage::GamePage()
-    : m_title_text({conf::font::ui_font(), U"游戏页面", 36})
-{
-    resize(WindowSize);
-}
+GamePage::GamePage() : m_player(create_player_data())
+{ }
 
 void GamePage::update()
 { }
@@ -23,19 +36,20 @@ void GamePage::process_event(const sf::Event& event)
 { }
 
 void GamePage::resize(sf::Vector2u window_size)
-{
-    const float center_x = static_cast<float>(window_size.x) / 2.0f;
-    const float center_y = static_cast<float>(window_size.y) / 2.0f;
-
-    m_title_text.setPosition({
-        center_x - m_title_text.getLocalBounds().size.x / 2.0f,
-        center_y - m_title_text.getLocalBounds().size.y / 2.0f
-    });
-}
+{ }
 
 void GamePage::render(sf::RenderWindow& window) const
 {
-    window.draw(m_title_text);
+    const sf::Vector2u window_size{ window.getSize() };
+    const sf::Vector2f view_size{
+        static_cast<float>(window_size.x),
+        static_cast<float>(window_size.y)
+    };
+
+    const sf::View previous_view{ window.getView() };
+    window.setView(sf::View{m_player.data().position, view_size});
+    window.draw(m_player.sprite());
+    window.setView(previous_view);
 }
 
 }

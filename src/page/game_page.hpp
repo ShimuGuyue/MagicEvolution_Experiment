@@ -4,8 +4,7 @@
 
 #pragma once
 
-#include <SFML/Graphics/Text.hpp>
-
+#include "game/entity/player.hpp"
 #include "page/page.hpp"
 
 /**
@@ -22,7 +21,7 @@ namespace page
 class GamePage : public Page
 {
 private:
-    sf::Text m_title_text; ///< 页面标题文本。
+    game::entity::Player m_player; ///< 玩家对象。
 
 public:
     /**

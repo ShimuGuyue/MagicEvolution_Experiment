@@ -15,6 +15,7 @@
 #include "conf/font/ui_font.hpp"
 #include "conf/texture/floor_texture.hpp"
 #include "conf/texture/player_texture.hpp"
+#include "conf/texture/slime_texture.hpp"
 
 namespace {
 
@@ -59,6 +60,7 @@ void init_all_conf()
     conf::font::init_ui_font();
     conf::texture::init_player_texture();
     conf::texture::init_floor_texture();
+    conf::texture::init_slime_texture();
 }
 
 }

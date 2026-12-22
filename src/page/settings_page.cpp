@@ -4,16 +4,13 @@
 
 #include "page/settings_page.hpp"
 
-#include "application.hpp"
 #include "conf/font/ui_font.hpp"
 
 namespace page {
 
 SettingsPage::SettingsPage()
     : m_title_text({ conf::font::ui_font(), U"设置页面", 36 })
-{
-    resize(WindowSize);
-}
+{ }
 
 void SettingsPage::update()
 { }

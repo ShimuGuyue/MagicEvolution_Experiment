@@ -6,7 +6,6 @@
 
 #include <SFML/Window/Mouse.hpp>
 
-#include "application.hpp"
 #include "conf/font/ui_font.hpp"
 
 namespace page {
@@ -15,9 +14,7 @@ HomePage::HomePage()
     : m_start_button   ({ conf::font::ui_font(), U"开始游戏", 32 })
     , m_settings_button({ conf::font::ui_font(), U"设置",     32 })
     , m_quit_button    ({ conf::font::ui_font(), U"退出游戏", 32 })
-{
-    resize(WindowSize);
-}
+{ }
 
 void HomePage::update()
 { }

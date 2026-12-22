@@ -9,6 +9,7 @@
 
 #include <SFML/Graphics/View.hpp>
 #include <SFML/Window/Event.hpp>
+#include <SFML/Window/VideoMode.hpp>
 #include <SFML/Window/WindowEnums.hpp>
 #include <windows.h>
 
@@ -18,12 +19,14 @@
 
 Application::Application()
     : m_window(
-        sf::VideoMode{ WindowSize },
+        sf::VideoMode::getDesktopMode(),
         "MagicEvolution_Experiment",
-        sf::Style::Titlebar | sf::Style::Close
+        sf::State::Fullscreen
       )
     , m_page(std::make_unique<page::HomePage>())
-{ }
+{
+    m_page->resize(m_window.getSize());
+}
 
 auto Application::is_running() const -> bool
 {

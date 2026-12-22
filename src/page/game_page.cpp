@@ -5,99 +5,18 @@
 #include "page/game_page.hpp"
 
 #include <algorithm>
-#include <cstddef>
-#include <random>
 #include <variant>
 
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/View.hpp>
 #include <SFML/System/Vector2.hpp>
 
-#include "game/entity/entity_data.hpp"
-#include "game/entity/slime.hpp"
+#include "game/entity/enemy.hpp"
+#include "game/entity/player.hpp"
 
 namespace {
 
 inline constexpr sf::Vector2u BasePixelSize{ 512, 320 }; ///< 游戏页面基础像素尺寸。
-inline constexpr float EnemySpawnInterval{ 0.5f }; ///< 敌人生成间隔，所有敌人类型共用，单位为秒。
-inline constexpr float EnemySpawnMargin{ 32.0f }; ///< 敌人生成位置超出屏幕的距离，所有敌人类型共用，单位为像素。
-inline constexpr std::size_t MaxEnemyCount{ 100 }; ///< 敌人总数量上限，所有敌人类型共用。
-std::mt19937 enemy_random_engine{ std::random_device{}() }; ///< 敌人生成随机数引擎，所有敌人类型共用。
-
-/**
- * @brief 创建玩家实体属性数据。
- * @return 玩家实体属性数据。
- */
-[[nodiscard]] auto create_player_data() -> game::entity::EntityData
-{
-    return {
-        { 0.0f, 0.0f },
-        100.0f,
-        100.0f,
-        game::entity::Faction::Human
-    };
-}
-
-/**
- * @brief 创建史莱姆实体属性数据。
- * @param position 史莱姆初始位置。
- * @return 史莱姆实体属性数据。
- */
-[[nodiscard]] auto create_slime_data(sf::Vector2f position) -> game::entity::EntityData
-{
-    return {
-        position,
-        100.0f,
-        100.0f,
-        game::entity::Faction::Monster
-    };
-}
-
-/**
- * @brief 创建敌人对象。
- * @param position 敌人初始位置。
- * @return 敌人对象。
- */
-[[nodiscard]] auto create_enemy(sf::Vector2f position) -> game::entity::Enemy
-{
-    return game::entity::Enemy{ game::entity::Slime{ create_slime_data(position) } };
-}
-
-/**
- * @brief 在屏幕外创建敌人的随机位置。
- * @param player_position 玩家位置。
- * @return 屏幕外随机位置。
- */
-[[nodiscard]] auto create_enemy_spawn_position(sf::Vector2f player_position) -> sf::Vector2f
-{
-    const float half_width{ static_cast<float>(BasePixelSize.x) / 2.0f + EnemySpawnMargin };
-    const float half_height{ static_cast<float>(BasePixelSize.y) / 2.0f + EnemySpawnMargin };
-    std::uniform_int_distribution<int> side_distribution{ 0, 3 };
-    std::uniform_real_distribution<float> horizontal_distribution{ -half_width, half_width };
-    std::uniform_real_distribution<float> vertical_distribution{ -half_height, half_height };
-
-    sf::Vector2f offset{ 0.0f, 0.0f };
-    switch (side_distribution(enemy_random_engine))
-    {
-    case 0:
-        offset = { horizontal_distribution(enemy_random_engine), -half_height };
-        break;
-
-    case 1:
-        offset = { horizontal_distribution(enemy_random_engine), half_height };
-        break;
-
-    case 2:
-        offset = { -half_width, vertical_distribution(enemy_random_engine) };
-        break;
-
-    case 3:
-        offset = { half_width, vertical_distribution(enemy_random_engine) };
-        break;
-
-    }
-    return player_position + offset;
-}
 
 }
 
@@ -106,13 +25,13 @@ std::mt19937 enemy_random_engine{ std::random_device{}() }; ///< 敌人生成随
 namespace page {
 
 GamePage::GamePage()
-    : m_player(create_player_data())
+    : m_player(game::entity::create_player_data())
     , m_background()
     , m_enemies()
     , m_clock()
     , m_spawn_elapsed(0.0f)
 {
-    m_enemies.reserve(MaxEnemyCount);
+    m_enemies.reserve(game::entity::MaxEnemyCount);
 }
 
 void GamePage::update()
@@ -131,14 +50,16 @@ void GamePage::update()
         );
     }
 
-    if (m_enemies.size() < MaxEnemyCount)
+    if (m_enemies.size() < game::entity::MaxEnemyCount)
     {
         m_spawn_elapsed += delta_time;
-        while (m_spawn_elapsed >= EnemySpawnInterval && m_enemies.size() < MaxEnemyCount)
+        while (m_spawn_elapsed >= game::entity::EnemySpawnInterval && m_enemies.size() < game::entity::MaxEnemyCount)
         {
-            m_spawn_elapsed -= EnemySpawnInterval;
-            const sf::Vector2f spawn_position{ create_enemy_spawn_position(m_player.data().position) };
-            m_enemies.emplace_back(create_enemy(spawn_position));
+            m_spawn_elapsed -= game::entity::EnemySpawnInterval;
+            const sf::Vector2f spawn_position{
+                game::entity::create_enemy_spawn_position(m_player.data().position, BasePixelSize)
+            };
+            m_enemies.emplace_back(game::entity::create_enemy(spawn_position));
         }
     }
 }

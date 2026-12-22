@@ -70,4 +70,14 @@ void Player::move(float delta_time)
 void Player::attack()
 { }
 
+auto create_player_data() -> EntityData
+{
+    return {
+        { 0.0f, 0.0f },
+        100.0f,
+        100.0f,
+        Faction::Human
+    };
+}
+
 }

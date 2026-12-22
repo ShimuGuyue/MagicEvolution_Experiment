@@ -55,4 +55,14 @@ void Slime::move(float delta_time, const sf::Vector2f& target_position)
     }
 }
 
+auto create_slime_data(sf::Vector2f position) -> EntityData
+{
+    return {
+        position,
+        100.0f,
+        100.0f,
+        Faction::Monster
+    };
+}
+
 }

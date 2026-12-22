@@ -61,4 +61,11 @@ public:
 
 };
 
+/**
+ * @brief 创建史莱姆实体属性数据。
+ * @param position 史莱姆初始位置。
+ * @return 史莱姆实体属性数据。
+ */
+[[nodiscard]] auto create_slime_data(sf::Vector2f position) -> EntityData;
+
 }

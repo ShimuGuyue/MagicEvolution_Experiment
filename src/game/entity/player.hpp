@@ -64,4 +64,10 @@ public:
 
 };
 
+/**
+ * @brief 创建玩家实体属性数据。
+ * @return 玩家实体属性数据。
+ */
+[[nodiscard]] auto create_player_data() -> EntityData;
+
 }

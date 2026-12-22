@@ -6,6 +6,7 @@
 
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Vector2.hpp>
 
 #include "game/entity/entity_data.hpp"
 
@@ -50,6 +51,13 @@ public:
      * @return 史莱姆贴图精灵的只读引用。
      */
     [[nodiscard]] auto sprite() const -> const sf::Sprite&;
+
+    /**
+     * @brief 向目标位置直线移动。
+     * @param delta_time 与上一帧的时间间隔，单位为秒。
+     * @param target_position 目标位置。
+     */
+    void move(float delta_time, const sf::Vector2f& target_position);
 
 };
 

@@ -4,7 +4,19 @@
 
 #include "game/entity/slime.hpp"
 
+#include <algorithm>
+
+#include <SFML/System/Vector2.hpp>
+
 #include "conf/texture/slime_texture.hpp"
+
+namespace {
+
+inline constexpr float MoveSpeed{ 0.5f }; ///< 史莱姆移动速度，单位为像素每秒。
+
+}
+
+
 
 namespace game::entity {
 
@@ -29,6 +41,18 @@ auto Slime::texture() const -> const sf::Texture&
 auto Slime::sprite() const -> const sf::Sprite&
 {
     return m_sprite;
+}
+
+void Slime::move(float delta_time, const sf::Vector2f& target_position)
+{
+    const sf::Vector2f offset{ target_position - m_data.position };
+    const float distance{ offset.length() };
+    if (distance > 0.0f)
+    {
+        const float step{ std::min(MoveSpeed * delta_time, distance) };
+        m_data.position += offset / distance * step;
+        m_sprite.setPosition(m_data.position);
+    }
 }
 
 }

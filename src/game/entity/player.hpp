@@ -4,6 +4,9 @@
 
 #pragma once
 
+#include <SFML/Graphics/Sprite.hpp>
+#include <SFML/Graphics/Texture.hpp>
+
 #include "game/entity/entity_data.hpp"
 
 /**
@@ -20,7 +23,8 @@ namespace game::entity
 class Player
 {
 private:
-    EntityData m_data; ///< 玩家实体属性数据。
+    EntityData m_data;   ///< 玩家实体属性数据。
+    sf::Sprite m_sprite; ///< 玩家贴图精灵。
 
 public:
     /**
@@ -34,6 +38,18 @@ public:
      * @return 玩家实体属性数据的只读引用。
      */
     [[nodiscard]] auto data() const -> const EntityData&;
+
+    /**
+     * @brief 获取玩家贴图。
+     * @return 玩家贴图的只读引用。
+     */
+    [[nodiscard]] auto texture() const -> const sf::Texture&;
+
+    /**
+     * @brief 获取玩家贴图精灵。
+     * @return 玩家贴图精灵的只读引用。
+     */
+    [[nodiscard]] auto sprite() const -> const sf::Sprite&;
 
     /**
      * @brief 移动。

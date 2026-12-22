@@ -12,7 +12,7 @@
 
 namespace {
 
-inline constexpr float MoveSpeed{ 0.5f }; ///< 史莱姆移动速度，单位为像素每秒。
+inline constexpr float MoveSpeed{ 30.0f }; ///< 史莱姆移动速度，单位为像素每秒。
 
 }
 

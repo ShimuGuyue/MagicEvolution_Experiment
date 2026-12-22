@@ -13,6 +13,7 @@
 #include <spdlog/spdlog.h>
 
 #include "conf/font/ui_font.hpp"
+#include "conf/texture/player_texture.hpp"
 
 namespace
 {
@@ -55,6 +56,7 @@ void init_all_conf()
 {
     init_executable_path();
     conf::font::init_ui_font();
+    conf::texture::init_player_texture();
 }
 
 }

@@ -9,13 +9,12 @@
 #include "application.hpp"
 #include "conf/font/ui_font.hpp"
 
-namespace page
-{
+namespace page {
 
 HomePage::HomePage()
-    : m_start_button   ({conf::font::ui_font(), U"开始游戏", 32})
-    , m_settings_button({conf::font::ui_font(), U"设置",     32})
-    , m_quit_button    ({conf::font::ui_font(), U"退出游戏", 32})
+    : m_start_button   ({ conf::font::ui_font(), U"开始游戏", 32 })
+    , m_settings_button({ conf::font::ui_font(), U"设置",     32 })
+    , m_quit_button    ({ conf::font::ui_font(), U"退出游戏", 32 })
 {
     resize(WindowSize);
 }
@@ -27,7 +26,9 @@ void HomePage::process_event(const sf::Event& event)
 {
     const auto* mouse_event = event.getIf<sf::Event::MouseButtonPressed>();
     if (mouse_event == nullptr || mouse_event->button != sf::Mouse::Button::Left)
+    {
         return;
+    }
 
     const sf::Vector2f mouse_position{
         static_cast<float>(mouse_event->position.x),
@@ -43,9 +44,9 @@ void HomePage::process_event(const sf::Event& event)
 
 void HomePage::resize(sf::Vector2u window_size)
 {
-    const float center_x = static_cast<float>(window_size.x) / 2.0f;
-    const float center_y = static_cast<float>(window_size.y) / 2.0f;
-    const float button_spacing = 80.0f;
+    const auto center_x = static_cast<float>(window_size.x) / 2.0f;
+    const auto center_y = static_cast<float>(window_size.y) / 2.0f;
+    const float button_spacing{ 80.0f };
 
     m_start_button.setPosition({
         center_x - m_start_button.getLocalBounds().size.x / 2.0f,

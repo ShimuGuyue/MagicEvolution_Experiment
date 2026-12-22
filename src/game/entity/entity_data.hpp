@@ -12,8 +12,7 @@
  * @namespace game::entity
  * @brief 实体相关数据。
  */
-namespace game::entity
-{
+namespace game::entity {
 
 /**
  * @struct EntityData

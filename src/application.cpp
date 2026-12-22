@@ -6,11 +6,11 @@
 
 #include <memory>
 #include <optional>
-#include <windows.h>
 
 #include <SFML/Graphics/View.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/WindowEnums.hpp>
+#include <windows.h>
 
 #include "page/game_page.hpp"
 #include "page/home_page.hpp"
@@ -18,8 +18,9 @@
 
 Application::Application()
     : m_window(
-        {sf::VideoMode{WindowSize},
-        "MagicEvolution_Experiment", sf::Style::Titlebar | sf::Style::Close}
+        sf::VideoMode{ WindowSize },
+        "MagicEvolution_Experiment",
+        sf::Style::Titlebar | sf::Style::Close
       )
     , m_page(std::make_unique<page::HomePage>())
 { }
@@ -31,7 +32,7 @@ auto Application::is_running() const -> bool
 
 void Application::process_events()
 {
-    while (const std::optional<sf::Event> event = m_window.pollEvent())
+    while (const std::optional<sf::Event> event{ m_window.pollEvent() })
     {
         if (event->is<sf::Event::Closed>())
         {
@@ -42,7 +43,7 @@ void Application::process_events()
         if (const auto* resized_event = event->getIf<sf::Event::Resized>())
         {
             const sf::Vector2f window_size{ resized_event->size.x, resized_event->size.y };
-            m_window.setView(sf::View{sf::FloatRect{{0.0f, 0.0f}, window_size}});
+            m_window.setView(sf::View{ sf::FloatRect{ { 0.0f, 0.0f }, window_size } });
             m_page->resize(resized_event->size);
         }
 
@@ -55,15 +56,19 @@ void Application::process_events()
         m_page = std::make_unique<page::GamePage>();
         m_page->resize(m_window.getSize());
         break;
+
     case page::PageAction::OpenSettings:
         m_page = std::make_unique<page::SettingsPage>();
         m_page->resize(m_window.getSize());
         break;
+
     case page::PageAction::Quit:
         m_window.close();
         break;
+
     case page::PageAction::None:
         break;
+
     }
 }
 

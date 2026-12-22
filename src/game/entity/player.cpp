@@ -6,8 +6,7 @@
 
 #include "conf/texture/player_texture.hpp"
 
-namespace game::entity
-{
+namespace game::entity {
 
 Player::Player(EntityData data)
     : m_data(data)

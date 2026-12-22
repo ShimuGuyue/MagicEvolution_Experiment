@@ -13,8 +13,7 @@
  * @namespace game::entity
  * @brief 实体相关数据。
  */
-namespace game::entity
-{
+namespace game::entity {
 
 /**
  * @class Player
@@ -33,6 +32,7 @@ public:
      */
     explicit Player(EntityData data);
 
+public:
     /**
      * @brief 获取玩家实体属性数据。
      * @return 玩家实体属性数据的只读引用。

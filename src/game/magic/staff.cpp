@@ -4,8 +4,7 @@
 
 #include "game/magic/staff.hpp"
 
-namespace game::magic
-{
+namespace game::magic {
 
 Staff::Staff(StaffData data) : m_data(data)
 { }

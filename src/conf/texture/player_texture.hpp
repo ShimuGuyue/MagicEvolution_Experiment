@@ -10,8 +10,7 @@
  * @namespace conf::texture
  * @brief 贴图资源相关功能。
  */
-namespace conf::texture
-{
+namespace conf::texture {
 
 /**
  * @brief 加载玩家贴图。

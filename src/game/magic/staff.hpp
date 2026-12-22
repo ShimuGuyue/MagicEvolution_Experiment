@@ -10,8 +10,7 @@
  * @namespace game::magic
  * @brief 法术与法杖相关类。
  */
-namespace game::magic
-{
+namespace game::magic {
 
 /**
  * @class Staff
@@ -29,6 +28,7 @@ public:
      */
     explicit Staff(StaffData data);
 
+public:
     /**
      * @brief 获取法杖属性数据。
      * @return 法杖属性数据的只读引用。

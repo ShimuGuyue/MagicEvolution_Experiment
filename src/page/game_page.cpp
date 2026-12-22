@@ -8,13 +8,16 @@
 
 #include "game/entity/entity_data.hpp"
 
-namespace
-{
+namespace {
 
-auto create_player_data() -> game::entity::EntityData
+/**
+ * @brief 创建玩家实体属性数据。
+ * @return 玩家实体属性数据。
+ */
+[[nodiscard]] auto create_player_data() -> game::entity::EntityData
 {
     return {
-        {0.0f, 0.0f},
+        { 0.0f, 0.0f },
         100.0f,
         100.0f,
         game::entity::Faction::Human
@@ -23,8 +26,9 @@ auto create_player_data() -> game::entity::EntityData
 
 }
 
-namespace page
-{
+
+
+namespace page {
 
 GamePage::GamePage() : m_player(create_player_data())
 { }
@@ -47,7 +51,7 @@ void GamePage::render(sf::RenderWindow& window) const
     };
 
     const sf::View previous_view{ window.getView() };
-    window.setView(sf::View{m_player.data().position, view_size});
+    window.setView(sf::View{ m_player.data().position, view_size });
     window.draw(m_player.sprite());
     window.setView(previous_view);
 }

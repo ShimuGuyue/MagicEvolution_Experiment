@@ -12,15 +12,15 @@
 
 #include "conf/conf.hpp"
 
-namespace
-{
+namespace {
 
 sf::Texture player_texture_resource; ///< 唯一的玩家贴图对象。
 
 }
 
-namespace conf::texture
-{
+
+
+namespace conf::texture {
 
 void init_player_texture()
 {

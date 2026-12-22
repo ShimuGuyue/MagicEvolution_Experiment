@@ -10,8 +10,7 @@
  * @namespace conf::font
  * @brief 字体相关功能。
  */
-namespace conf::font
-{
+namespace conf::font {
 
 /**
  * @brief 加载 UI 字体。

@@ -38,11 +38,15 @@ namespace page {
 
 GamePage::GamePage()
     : m_player(create_player_data())
-    , m_background(BasePixelSize)
+    , m_background()
+    , m_clock()
 { }
 
 void GamePage::update()
-{ }
+{
+    const float delta_time{ m_clock.restart().asSeconds() };
+    m_player.move(delta_time);
+}
 
 void GamePage::process_event(const sf::Event& event)
 { }
@@ -87,16 +91,11 @@ void GamePage::render(sf::RenderWindow& window) const
 
     const sf::View previous_view{ window.getView() };
 
-    // 背景按基础像素坐标系铺满游戏区域。
-    sf::View background_view{ sf::FloatRect{ { 0.0f, 0.0f }, base_size } };
-    background_view.setViewport(viewport);
-    window.setView(background_view);
-    window.draw(m_background);
-
-    // 玩家按世界坐标绘制。
+    // 视野以玩家为中心，背景随镜头滚动，保持玩家居中。
     sf::View world_view{ m_player.data().position, base_size };
     world_view.setViewport(viewport);
     window.setView(world_view);
+    window.draw(m_background);
     window.draw(m_player.sprite());
     window.setView(previous_view);
 }

@@ -4,6 +4,7 @@
 
 #include "game/world/background.hpp"
 
+#include <cmath>
 #include <cstddef>
 
 #include <SFML/Graphics/Color.hpp>
@@ -11,48 +12,63 @@
 #include <SFML/Graphics/RenderStates.hpp>
 #include <SFML/Graphics/RenderTarget.hpp>
 #include <SFML/Graphics/Vertex.hpp>
+#include <SFML/Graphics/VertexArray.hpp>
+#include <SFML/Graphics/View.hpp>
+#include <SFML/System/Vector2.hpp>
 
 #include "conf/texture/floor_texture.hpp"
 
 namespace game::world {
 
-Background::Background(sf::Vector2u size)
-    : m_vertices(sf::PrimitiveType::Triangles)
-{
-    const sf::Vector2u tile_size{ conf::texture::floor_texture().getSize() };
-    const uint32_t columns{ size.x / tile_size.x };
-    const uint32_t rows{ size.y / tile_size.y };
-    const sf::Vector2f tile_size_f{
-        static_cast<float>(tile_size.x),
-        static_cast<float>(tile_size.y)
-    };
-
-    m_vertices.resize(static_cast<std::size_t>(columns) * rows * 6);
-
-    std::size_t vertex_index{ 0 };
-    for (uint32_t row{ 0 }; row < rows; ++row)
-    {
-        for (uint32_t column{ 0 }; column < columns; ++column)
-        {
-            const float left  { static_cast<float>(column * tile_size.x) };
-            const float top   { static_cast<float>(row    * tile_size.y) };
-            const float right { left + tile_size_f.x };
-            const float bottom{ top  + tile_size_f.y };
-
-            m_vertices[vertex_index++] = sf::Vertex{ { left, top },     sf::Color::White, { 0.0f,          0.0f } };
-            m_vertices[vertex_index++] = sf::Vertex{ { right, top },    sf::Color::White, { tile_size_f.x, 0.0f } };
-            m_vertices[vertex_index++] = sf::Vertex{ { right, bottom }, sf::Color::White, { tile_size_f.x, tile_size_f.y } };
-            m_vertices[vertex_index++] = sf::Vertex{ { right, bottom }, sf::Color::White, { tile_size_f.x, tile_size_f.y } };
-            m_vertices[vertex_index++] = sf::Vertex{ { left, bottom },  sf::Color::White, { 0.0f,          tile_size_f.y } };
-            m_vertices[vertex_index++] = sf::Vertex{ { left, top },     sf::Color::White, { 0.0f,          0.0f } };
-        }
-    }
-}
-
 void Background::draw(sf::RenderTarget& target, sf::RenderStates states) const
 {
+    const sf::Vector2u texture_size{ conf::texture::floor_texture().getSize() };
+    const sf::Vector2f texture_size_f{
+        static_cast<float>(texture_size.x),
+        static_cast<float>(texture_size.y)
+    };
+    const sf::View& view{ target.getView() };
+    const sf::Vector2f view_center{ view.getCenter() };
+    const sf::Vector2f view_size{ view.getSize() };
+
+    const float left  { view_center.x - view_size.x / 2.0f };
+    const float top   { view_center.y - view_size.y / 2.0f };
+    const float right { left + view_size.x };
+    const float bottom{ top  + view_size.y };
+
+    const int first_column{ static_cast<int>(std::floor(left   / texture_size_f.x)) };
+    const int last_column { static_cast<int>(std::ceil (right  / texture_size_f.x)) };
+    const int first_row   { static_cast<int>(std::floor(top    / texture_size_f.y)) };
+    const int last_row    { static_cast<int>(std::ceil (bottom / texture_size_f.y)) };
+    const int columns{ last_column - first_column };
+    const int rows   { last_row    - first_row };
+
+    sf::VertexArray vertices{
+        sf::PrimitiveType::Triangles,
+        static_cast<std::size_t>(columns) * static_cast<std::size_t>(rows) * 6
+    };
+
+    std::size_t vertex_index{ 0 };
+    for (int row{ first_row }; row < last_row; ++row)
+    {
+        for (int column{ first_column }; column < last_column; ++column)
+        {
+            const float tile_left  { static_cast<float>(column) * texture_size_f.x };
+            const float tile_top   { static_cast<float>(row)    * texture_size_f.y };
+            const float tile_right { tile_left + texture_size_f.x };
+            const float tile_bottom{ tile_top  + texture_size_f.y };
+
+            vertices[vertex_index++] = sf::Vertex{ { tile_left, tile_top },     sf::Color::White, { 0.0f,             0.0f } };
+            vertices[vertex_index++] = sf::Vertex{ { tile_right, tile_top },    sf::Color::White, { texture_size_f.x, 0.0f } };
+            vertices[vertex_index++] = sf::Vertex{ { tile_right, tile_bottom }, sf::Color::White, { texture_size_f.x, texture_size_f.y } };
+            vertices[vertex_index++] = sf::Vertex{ { tile_right, tile_bottom }, sf::Color::White, { texture_size_f.x, texture_size_f.y } };
+            vertices[vertex_index++] = sf::Vertex{ { tile_left, tile_bottom },  sf::Color::White, { 0.0f,             texture_size_f.y } };
+            vertices[vertex_index++] = sf::Vertex{ { tile_left, tile_top },     sf::Color::White, { 0.0f,             0.0f } };
+        }
+    }
+
     states.texture = &conf::texture::floor_texture();
-    target.draw(m_vertices, states);
+    target.draw(vertices, states);
 }
 
 }

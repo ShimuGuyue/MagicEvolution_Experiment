@@ -52,9 +52,10 @@ public:
     [[nodiscard]] auto sprite() const -> const sf::Sprite&;
 
     /**
-     * @brief 移动。
+     * @brief 使用 WASD 移动。
+     * @param delta_time 与上一帧的时间间隔，单位为秒。
      */
-    void move();
+    void move(float delta_time);
 
     /**
      * @brief 攻击。

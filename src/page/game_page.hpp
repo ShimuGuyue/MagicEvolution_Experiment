@@ -5,6 +5,7 @@
 #pragma once
 
 #include "game/entity/player.hpp"
+#include "game/world/background.hpp"
 #include "page/page.hpp"
 
 /**
@@ -20,7 +21,8 @@ namespace page {
 class GamePage : public Page
 {
 private:
-    game::entity::Player m_player; ///< 玩家对象。
+    game::entity::Player m_player;        ///< 玩家对象。
+    game::world::Background m_background; ///< 游戏背景。
 
 public:
     /**

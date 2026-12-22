@@ -20,6 +20,7 @@ add_executable(${PROJECT_NAME}
     src/conf/texture/player_texture.cpp
     src/game/entity/player.cpp
     src/game/magic/staff.cpp
+    src/game/world/background.cpp
     src/page/page.cpp
     src/page/home_page.cpp
     src/page/game_page.cpp

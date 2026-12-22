@@ -4,16 +4,17 @@
 
 #pragma once
 
-#include <SFML/Graphics/Text.hpp>
+#include <SFML/System/Clock.hpp>
 
+#include "game/entity/player.hpp"
+#include "game/world/background.hpp"
 #include "page/page.hpp"
 
 /**
  * @namespace page
  * @brief 页面相关类。
  */
-namespace page
-{
+namespace page {
 
 /**
  * @class GamePage
@@ -22,7 +23,9 @@ namespace page
 class GamePage : public Page
 {
 private:
-    sf::Text m_title_text; ///< 页面标题文本。
+    game::entity::Player m_player;        ///< 玩家对象。
+    game::world::Background m_background; ///< 游戏背景。
+    sf::Clock m_clock;                    ///< 游戏页面更新时钟。
 
 public:
     /**
@@ -30,6 +33,7 @@ public:
      */
     GamePage();
 
+public:
     void update() override;
 
     void process_event(const sf::Event& event) override;

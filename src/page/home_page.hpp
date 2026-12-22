@@ -12,8 +12,7 @@
  * @namespace page
  * @brief 页面相关类。
  */
-namespace page
-{
+namespace page {
 
 /**
  * @class HomePage
@@ -32,6 +31,7 @@ public:
      */
     HomePage();
 
+public:
     void update() override;
 
     void process_event(const sf::Event& event) override;

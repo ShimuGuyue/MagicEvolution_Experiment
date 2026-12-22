@@ -1,15 +1,14 @@
 /**
- * @file game/faction/faction.hpp
+ * @file game/entity/faction.hpp
  */
 
 #pragma once
 
 /**
- * @namespace game::faction
+ * @namespace game::entity
  * @brief 阵营相关类型。
  */
-namespace game::entity
-{
+namespace game::entity {
 
 /**
  * @enum Faction

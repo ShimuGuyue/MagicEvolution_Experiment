@@ -12,8 +12,7 @@
  * @namespace page
  * @brief 页面相关类。
  */
-namespace page
-{
+namespace page {
 
 /**
  * @enum PageAction
@@ -48,6 +47,13 @@ public:
      */
     virtual ~Page() = default;
 
+protected:
+    /**
+     * @brief 设置待处理动作。
+     * @param action 请求执行的动作。
+     */
+    void set_action(PageAction action);
+
 public:
     /**
      * @brief 更新页面逻辑。
@@ -77,13 +83,6 @@ public:
      * @return 待处理动作，无动作时为 PageAction::None。
      */
     [[nodiscard]] auto take_action() -> PageAction;
-
-protected:
-    /**
-     * @brief 设置待处理动作。
-     * @param action 请求执行的动作。
-     */
-    void set_action(PageAction action);
 
 };
 

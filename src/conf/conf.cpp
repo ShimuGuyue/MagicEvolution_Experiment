@@ -8,21 +8,23 @@
 #include <cstdlib>
 #include <filesystem>
 #include <vector>
-#include <windows.h>
 
 #include <spdlog/spdlog.h>
+#include <windows.h>
 
 #include "conf/font/ui_font.hpp"
+#include "conf/texture/floor_texture.hpp"
+#include "conf/texture/player_texture.hpp"
 
-namespace
-{
+namespace {
 
 std::filesystem::path executable_path_resource; ///< 唯一的可执行文件路径。
 
 }
 
-namespace conf
-{
+
+
+namespace conf {
 
 void init_executable_path()
 {
@@ -34,7 +36,7 @@ void init_executable_path()
             break;
         if (static_cast<std::size_t>(length) < buffer.size())
         {
-            executable_path_resource = std::filesystem::path{buffer.data()};
+            executable_path_resource = std::filesystem::path{ buffer.data() };
             return;
         }
         buffer.resize(buffer.size() * 2);
@@ -55,6 +57,8 @@ void init_all_conf()
 {
     init_executable_path();
     conf::font::init_ui_font();
+    conf::texture::init_player_texture();
+    conf::texture::init_floor_texture();
 }
 
 }

@@ -8,8 +8,7 @@
  * @namespace game::magic
  * @brief 法术与法杖相关类。
  */
-namespace game::magic
-{
+namespace game::magic {
 
 /**
  * @struct StaffData

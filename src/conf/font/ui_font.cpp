@@ -12,15 +12,15 @@
 
 #include "conf/conf.hpp"
 
-namespace
-{
+namespace {
 
 sf::Font ui_font_resource; ///< 唯一的 UI 字体对象。
 
 }
 
-namespace conf::font
-{
+
+
+namespace conf::font {
 
 void init_ui_font()
 {

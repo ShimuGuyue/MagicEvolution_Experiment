@@ -13,6 +13,7 @@
 #include <SFML/Window/WindowEnums.hpp>
 #include <windows.h>
 
+#include "conf/conf.hpp"
 #include "page/game_page.hpp"
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
@@ -23,8 +24,10 @@ Application::Application()
         "MagicEvolution_Experiment",
         sf::State::Fullscreen
       )
-    , m_page(std::make_unique<page::HomePage>())
 {
+    conf::init_all_conf();
+
+    m_page = std::make_unique<page::HomePage>();
     m_page->resize(m_window.getSize());
 }
 

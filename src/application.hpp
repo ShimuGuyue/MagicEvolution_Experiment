@@ -22,7 +22,7 @@ private:
 
 public:
     /**
-     * @brief 构造应用程序并创建窗口。
+     * @brief 构造应用程序、加载配置并创建窗口。
      */
     Application();
 

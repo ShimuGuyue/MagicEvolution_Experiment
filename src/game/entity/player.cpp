@@ -6,7 +6,8 @@
 
 #include <SFML/Window/Keyboard.hpp>
 
-#include "conf/texture/player_texture.hpp"
+#include "conf/entity/entity_config.hpp"
+#include "conf/texture/entity_texture.hpp"
 
 namespace {
 
@@ -72,11 +73,12 @@ void Player::attack()
 
 auto create_player_data() -> EntityData
 {
+    const auto& config{ conf::entity::player_config() };
     return {
         { 0.0f, 0.0f },
-        100.0f,
-        100.0f,
-        Faction::Human
+        config.health_max,
+        config.health_max,
+        config.faction
     };
 }
 

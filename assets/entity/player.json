@@ -1,0 +1,5 @@
+{
+    "health_max": 100.0,
+    "faction": "Human",
+    "texture_path": "player.png"
+}

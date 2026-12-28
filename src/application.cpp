@@ -7,6 +7,7 @@
 #include <memory>
 #include <optional>
 
+#include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/View.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/VideoMode.hpp>
@@ -18,31 +19,39 @@
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
 
+namespace {
+
+sf::RenderWindow application_window_resource; ///< 全局唯一窗口对象。
+
+}
+
+
+
 Application::Application()
-    : m_window(
-        sf::VideoMode::getDesktopMode(),
-        "MagicEvolution_Experiment",
-        sf::State::Fullscreen
-      )
 {
     conf::init_all_conf();
 
+    application_window_resource.create(
+        sf::VideoMode::getDesktopMode(),
+        "MagicEvolution_Experiment",
+        sf::State::Fullscreen
+    );
     m_page = std::make_unique<page::HomePage>();
-    m_page->resize(m_window.getSize());
+    m_page->resize(application_window_resource.getSize());
 }
 
 auto Application::is_running() const -> bool
 {
-    return m_window.isOpen();
+    return application_window_resource.isOpen();
 }
 
 void Application::process_events()
 {
-    while (const std::optional<sf::Event> event{ m_window.pollEvent() })
+    while (const std::optional<sf::Event> event{ application_window_resource.pollEvent() })
     {
         if (event->is<sf::Event::Closed>())
         {
-            m_window.close();
+            application_window_resource.close();
             continue;
         }
 
@@ -52,7 +61,7 @@ void Application::process_events()
                 static_cast<float>(resized_event->size.x),
                 static_cast<float>(resized_event->size.y)
             };
-            m_window.setView(sf::View{ sf::FloatRect{ { 0.0f, 0.0f }, window_size } });
+            application_window_resource.setView(sf::View{ sf::FloatRect{ { 0.0f, 0.0f }, window_size } });
             m_page->resize(resized_event->size);
         }
 
@@ -63,16 +72,16 @@ void Application::process_events()
     {
     case page::PageAction::OpenGame:
         m_page = std::make_unique<page::GamePage>();
-        m_page->resize(m_window.getSize());
+        m_page->resize(application_window_resource.getSize());
         break;
 
     case page::PageAction::OpenSettings:
         m_page = std::make_unique<page::SettingsPage>();
-        m_page->resize(m_window.getSize());
+        m_page->resize(application_window_resource.getSize());
         break;
 
     case page::PageAction::Quit:
-        m_window.close();
+        application_window_resource.close();
         break;
 
     case page::PageAction::None:
@@ -88,7 +97,7 @@ void Application::update()
 
 void Application::render()
 {
-    m_window.clear();
-    m_page->render(m_window);
-    m_window.display();
+    application_window_resource.clear();
+    m_page->render(application_window_resource);
+    application_window_resource.display();
 }

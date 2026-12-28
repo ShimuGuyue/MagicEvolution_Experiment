@@ -23,6 +23,7 @@ struct EntityData
     sf::Vector2f position;         ///< 位置。
     float health;                  ///< 当前生命值。
     float health_max;              ///< 最大生命值。
+    float move_speed;              ///< 移动速度，单位为像素每秒。
     game::entity::Faction faction; ///< 阵营。
 };
 

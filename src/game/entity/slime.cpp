@@ -8,15 +8,8 @@
 
 #include <SFML/System/Vector2.hpp>
 
-#include "conf/texture/slime_texture.hpp"
-
-namespace {
-
-inline constexpr float MoveSpeed{ 30.0f }; ///< 史莱姆移动速度，单位为像素每秒。
-
-}
-
-
+#include "conf/entity/entity_config.hpp"
+#include "conf/texture/entity_texture.hpp"
 
 namespace game::entity {
 
@@ -24,7 +17,6 @@ Slime::Slime(EntityData data)
     : m_data(data)
     , m_sprite(conf::texture::slime_texture())
 {
-    m_data.faction = Faction::Monster;
     m_sprite.setPosition(m_data.position);
 }
 
@@ -49,7 +41,7 @@ void Slime::move(float delta_time, const sf::Vector2f& target_position)
     const float distance{ offset.length() };
     if (distance > 0.0f)
     {
-        const float step{ std::min(MoveSpeed * delta_time, distance) };
+        const float step{ std::min(m_data.move_speed * delta_time, distance) };
         m_data.position += offset / distance * step;
         m_sprite.setPosition(m_data.position);
     }
@@ -57,11 +49,13 @@ void Slime::move(float delta_time, const sf::Vector2f& target_position)
 
 auto create_slime_data(sf::Vector2f position) -> EntityData
 {
+    const auto& config{ conf::entity::slime_config() };
     return {
         position,
-        100.0f,
-        100.0f,
-        Faction::Monster
+        config.health_max,
+        config.health_max,
+        config.move_speed,
+        config.faction
     };
 }
 

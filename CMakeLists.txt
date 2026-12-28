@@ -9,16 +9,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # 依赖全部由 vcpkg.json 清单提供
 find_package(SFML 3 CONFIG REQUIRED COMPONENTS Graphics Window Audio System)
 find_package(spdlog CONFIG REQUIRED)
-find_package(yaml-cpp CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
 
 add_executable(${PROJECT_NAME}
     src/main.cpp
     src/application.cpp
     src/conf/conf.cpp
+    src/conf/entity/entity_config.cpp
     src/conf/font/ui_font.cpp
+    src/conf/texture/entity_texture.cpp
     src/conf/texture/floor_texture.cpp
-    src/conf/texture/player_texture.cpp
-    src/conf/texture/slime_texture.cpp
     src/game/entity/enemy.cpp
     src/game/entity/player.cpp
     src/game/entity/slime.cpp
@@ -42,21 +42,15 @@ target_link_libraries(${PROJECT_NAME}
         SFML::Audio
         SFML::System
         spdlog::spdlog
-        yaml-cpp::yaml-cpp
+        nlohmann_json::nlohmann_json
 )
 
-# 资源随可执行文件分发：运行时按 exe 路径复制 assets/ 与 conf/ 目录。
+# 资源随可执行文件分发：运行时按 exe 路径复制 assets/ 目录。
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/assets"
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
     COMMENT "复制 assets/ 到可执行文件所在目录"
-)
-add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/conf"
-            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/conf"
-    COMMENT "复制 conf/ 到可执行文件所在目录"
 )
 
 # 交叉编译产物需在干净的 Windows 上直接运行：静态链接 libstdc++/libgcc/libwinpthread

@@ -9,8 +9,9 @@
 /AGENTS/
 /AGENTS.md
 
-# Assets
-/assets/
+# Non Textual Assets
+/assets/**/*.png
+/assets/**/*.ttf
 
 # CMake Presets
 /CMakePresets.json

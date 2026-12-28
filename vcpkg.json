@@ -6,6 +6,6 @@
   "dependencies": [
     "sfml",
     "spdlog",
-    "yaml-cpp"
+    "nlohmann-json"
   ]
 }

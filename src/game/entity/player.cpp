@@ -6,15 +6,8 @@
 
 #include <SFML/Window/Keyboard.hpp>
 
-#include "conf/texture/player_texture.hpp"
-
-namespace {
-
-inline constexpr float MoveSpeed{ 100.0f }; ///< 玩家移动速度，单位为像素每秒。
-
-}
-
-
+#include "conf/entity/entity_config.hpp"
+#include "conf/texture/entity_texture.hpp"
 
 namespace game::entity {
 
@@ -62,7 +55,7 @@ void Player::move(float delta_time)
 
     if (direction.lengthSquared() > 0.0f)
     {
-        m_data.position += direction.normalized() * MoveSpeed * delta_time;
+        m_data.position += direction.normalized() * m_data.move_speed * delta_time;
         m_sprite.setPosition(m_data.position);
     }
 }
@@ -72,11 +65,13 @@ void Player::attack()
 
 auto create_player_data() -> EntityData
 {
+    const auto& config{ conf::entity::player_config() };
     return {
         { 0.0f, 0.0f },
-        100.0f,
-        100.0f,
-        Faction::Human
+        config.health_max,
+        config.health_max,
+        config.move_speed,
+        config.faction
     };
 }
 

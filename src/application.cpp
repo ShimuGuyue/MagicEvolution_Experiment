@@ -18,6 +18,7 @@
 #include "page/game_page.hpp"
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
+#include "ui/ui.hpp"
 
 namespace {
 
@@ -30,6 +31,7 @@ sf::RenderWindow application_window_resource; ///< 全局唯一窗口对象。
 Application::Application()
 {
     conf::init_all_conf();
+    ui::init_all_ui();
 
     application_window_resource.create(
         sf::VideoMode::getDesktopMode(),

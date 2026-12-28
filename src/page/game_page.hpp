@@ -13,6 +13,7 @@
 #include "game/inventory/inventory.hpp"
 #include "game/world/background.hpp"
 #include "page/page.hpp"
+#include "ui/inventory_ui.hpp"
 
 /**
  * @namespace page
@@ -31,6 +32,7 @@ private:
     game::world::Background m_background;       ///< 游戏背景。
     std::vector<game::entity::Enemy> m_enemies; ///< 敌人列表。
     game::inventory::Inventory m_inventory;     ///< 背包。
+    ui::InventoryUI m_inventory_ui;             ///< 背包界面。
     sf::Clock m_clock;                          ///< 游戏页面更新时钟。
     float m_spawn_elapsed;                      ///< 敌人生成计时，单位为秒。
 

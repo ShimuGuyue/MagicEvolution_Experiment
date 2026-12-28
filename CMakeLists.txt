@@ -29,6 +29,8 @@ add_executable(${PROJECT_NAME}
     src/page/home_page.cpp
     src/page/game_page.cpp
     src/page/settings_page.cpp
+    src/ui/inventory_ui.cpp
+    src/ui/ui.cpp
 )
 
 target_include_directories(${PROJECT_NAME}

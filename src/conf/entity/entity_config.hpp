@@ -22,6 +22,7 @@ namespace conf::entity {
 struct EntityConfig
 {
     float health_max;                    ///< 最大生命值。
+    float move_speed;                    ///< 移动速度，单位为像素每秒。
     game::entity::Faction faction;       ///< 阵营。
     std::filesystem::path texture_path;  ///< 贴图路径。
 };

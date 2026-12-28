@@ -80,6 +80,19 @@ conf::entity::EntityConfig slime_config_resource;
         std::exit(1);
     }
 
+    // 检查移动速度字段：move_speed
+    if (!json.contains("move_speed") || !json["move_speed"].is_number())
+    {
+        spdlog::error("加载实体配置失败：配置文件 [{}] 缺少数字字段：[move_speed]。", path.string());
+        std::exit(1);
+    }
+    const float move_speed{ json["move_speed"].get<float>() };
+    if (move_speed < 0.0f)
+    {
+        spdlog::error("加载实体配置失败：配置文件 [{}] 的 [move_speed] 字段值需大于等于 0。", path.string());
+        std::exit(1);
+    }
+
     // 检查阵营字段：faction
     if (!json.contains("faction") || !json["faction"].is_string())
     {
@@ -104,6 +117,7 @@ conf::entity::EntityConfig slime_config_resource;
 
     return conf::entity::EntityConfig{
         health_max,
+        move_speed,
         faction,
         path.parent_path() / texture_path
     };

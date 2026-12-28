@@ -9,14 +9,6 @@
 #include "conf/entity/entity_config.hpp"
 #include "conf/texture/entity_texture.hpp"
 
-namespace {
-
-inline constexpr float MoveSpeed{ 100.0f }; ///< 玩家移动速度，单位为像素每秒。
-
-}
-
-
-
 namespace game::entity {
 
 Player::Player(EntityData data)
@@ -63,7 +55,7 @@ void Player::move(float delta_time)
 
     if (direction.lengthSquared() > 0.0f)
     {
-        m_data.position += direction.normalized() * MoveSpeed * delta_time;
+        m_data.position += direction.normalized() * m_data.move_speed * delta_time;
         m_sprite.setPosition(m_data.position);
     }
 }
@@ -78,6 +70,7 @@ auto create_player_data() -> EntityData
         { 0.0f, 0.0f },
         config.health_max,
         config.health_max,
+        config.move_speed,
         config.faction
     };
 }

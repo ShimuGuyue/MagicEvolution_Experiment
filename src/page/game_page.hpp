@@ -4,8 +4,11 @@
 
 #pragma once
 
+#include <vector>
+
 #include <SFML/System/Clock.hpp>
 
+#include "game/entity/enemy.hpp"
 #include "game/entity/player.hpp"
 #include "game/world/background.hpp"
 #include "page/page.hpp"
@@ -23,9 +26,11 @@ namespace page {
 class GamePage : public Page
 {
 private:
-    game::entity::Player m_player;        ///< 玩家对象。
-    game::world::Background m_background; ///< 游戏背景。
-    sf::Clock m_clock;                    ///< 游戏页面更新时钟。
+    game::entity::Player m_player;              ///< 玩家对象。
+    game::world::Background m_background;       ///< 游戏背景。
+    std::vector<game::entity::Enemy> m_enemies; ///< 敌人列表。
+    sf::Clock m_clock;                          ///< 游戏页面更新时钟。
+    float m_spawn_elapsed;                      ///< 敌人生成计时，单位为秒。
 
 public:
     /**

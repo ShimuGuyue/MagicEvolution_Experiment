@@ -28,6 +28,7 @@ GamePage::GamePage()
     : m_player(game::entity::create_player_data())
     , m_background()
     , m_enemies()
+    , m_inventory()
     , m_clock()
     , m_spawn_elapsed(0.0f)
 {
@@ -65,7 +66,9 @@ void GamePage::update()
 }
 
 void GamePage::process_event(const sf::Event& event)
-{ }
+{
+    m_inventory.process_event(event);
+}
 
 void GamePage::resize(sf::Vector2u window_size)
 { }

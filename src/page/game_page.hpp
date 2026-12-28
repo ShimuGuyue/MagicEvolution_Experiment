@@ -10,6 +10,7 @@
 
 #include "game/entity/enemy.hpp"
 #include "game/entity/player.hpp"
+#include "game/inventory/inventory.hpp"
 #include "game/world/background.hpp"
 #include "page/page.hpp"
 
@@ -29,6 +30,7 @@ private:
     game::entity::Player m_player;              ///< 玩家对象。
     game::world::Background m_background;       ///< 游戏背景。
     std::vector<game::entity::Enemy> m_enemies; ///< 敌人列表。
+    game::inventory::Inventory m_inventory;     ///< 背包。
     sf::Clock m_clock;                          ///< 游戏页面更新时钟。
     float m_spawn_elapsed;                      ///< 敌人生成计时，单位为秒。
 

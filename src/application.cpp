@@ -45,7 +45,10 @@ void Application::process_events()
 
         if (const auto* resized_event = event->getIf<sf::Event::Resized>())
         {
-            const sf::Vector2f window_size{ resized_event->size.x, resized_event->size.y };
+            const sf::Vector2f window_size{
+                static_cast<float>(resized_event->size.x),
+                static_cast<float>(resized_event->size.y)
+            };
             m_window.setView(sf::View{ sf::FloatRect{ { 0.0f, 0.0f }, window_size } });
             m_page->resize(resized_event->size);
         }

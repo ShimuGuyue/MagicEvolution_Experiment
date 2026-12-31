@@ -35,6 +35,7 @@ add_executable(${PROJECT_NAME}
     src/page/test_page.cpp
     src/page/settings_page.cpp
     src/ui/inventory_ui.cpp
+    src/ui/mouse_cursor.cpp
     src/ui/ui.cpp
 )
 

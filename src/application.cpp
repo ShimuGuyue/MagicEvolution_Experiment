@@ -19,6 +19,7 @@
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
 #include "page/test_page.hpp"
+#include "ui/mouse_cursor.hpp"
 #include "ui/ui.hpp"
 
 namespace {
@@ -39,6 +40,7 @@ Application::Application()
         "MagicEvolution_Experiment",
         sf::State::Fullscreen
     );
+    ui::hide_system_mouse_cursor(application_window_resource);
     m_page = std::make_unique<page::HomePage>();
     m_page->resize(application_window_resource.getSize());
 }
@@ -107,5 +109,6 @@ void Application::render()
 {
     application_window_resource.clear();
     m_page->render(application_window_resource);
+    ui::render_mouse_cursor(application_window_resource);
     application_window_resource.display();
 }

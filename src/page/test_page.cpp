@@ -5,17 +5,14 @@
 #include "page/test_page.hpp"
 
 #include <algorithm>
-#include <charconv>
-#include <optional>
 #include <string_view>
-#include <system_error>
-#include <utility>
 
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/View.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/System/Vector2.hpp>
 
+#include "debug/command.hpp"
 #include "game/entity/player.hpp"
 #include "game/spell/spell.hpp"
 #include "ui/mouse_cursor.hpp"
@@ -23,22 +20,6 @@
 namespace {
 
 constexpr sf::Vector2u BasePixelSize{ 512, 320 }; ///< 测试页面基础像素尺寸。
-constexpr std::string_view CreateSpellCommandPrefix{ "create spell " }; ///< 创建法术命令前缀。
-
-/**
- * @brief 去除字符串首尾空白。
- * @param text 待处理字符串。
- * @return 去除空白后的字符串。
- */
-[[nodiscard]] auto trim(std::string_view text) -> std::string_view
-{
-    constexpr std::string_view Whitespace{ " \t\r\n" };
-    const auto first{ text.find_first_not_of(Whitespace) };
-    if (first == std::string_view::npos)
-        return {};
-    const auto last{ text.find_last_not_of(Whitespace) };
-    return text.substr(first, last - first + 1);
-}
 
 }
 
@@ -72,10 +53,15 @@ void TestPage::process_event(const sf::Event& event)
     if (!submitted_text.isEmpty())
     {
         const sf::U8String utf8_text{ submitted_text.toUtf8() };
-        process_input_command({
+        const std::string_view command{
             reinterpret_cast<const char*>(utf8_text.data()),
             utf8_text.size()
-        });
+        };
+        debug::execute_command(
+            command,
+            window_to_world(ui::last_mouse_position()),
+            m_spells
+        );
     }
 
     m_inventory.process_event(event);
@@ -114,34 +100,6 @@ auto TestPage::window_to_world(sf::Vector2f window_position) const -> sf::Vector
     return m_player.data().position
         + (window_position - offset) / static_cast<float>(scale)
         - base_size / 2.0f;
-}
-
-void TestPage::process_input_command(std::string_view command)
-{
-    if (!command.starts_with(CreateSpellCommandPrefix))
-        return;
-
-    const std::string_view target{ trim(command.substr(CreateSpellCommandPrefix.size())) };
-    if (target.empty())
-        return;
-
-    int id{ 0 };
-    const auto [pointer, error]{
-        std::from_chars(target.data(), target.data() + target.size(), id)
-    };
-    const bool is_id{ error == std::errc{} && pointer == target.data() + target.size() };
-
-    std::optional<game::spell::Spell> spell;
-    if (is_id)
-        spell = game::spell::create_spell_by_id(id);
-    else
-        spell = game::spell::create_spell_by_name(target);
-
-    if (!spell.has_value())
-        return;
-
-    game::spell::set_spell_position(*spell, window_to_world(ui::last_mouse_position()));
-    m_spells.push_back(std::move(*spell));
 }
 
 void TestPage::render(sf::RenderWindow& window) const

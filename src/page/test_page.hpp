@@ -4,7 +4,6 @@
 
 #pragma once
 
-#include <string_view>
 #include <vector>
 
 #include <SFML/System/Clock.hpp>
@@ -47,12 +46,6 @@ private:
      * @return 游戏世界位置。
      */
     [[nodiscard]] auto window_to_world(sf::Vector2f window_position) const -> sf::Vector2f;
-
-    /**
-     * @brief 处理输入框提交的命令。
-     * @param command 命令文本。
-     */
-    void process_input_command(std::string_view command);
 
 public:
     /**

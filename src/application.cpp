@@ -18,6 +18,7 @@
 #include "page/game_page.hpp"
 #include "page/home_page.hpp"
 #include "page/settings_page.hpp"
+#include "page/test_page.hpp"
 #include "ui/ui.hpp"
 
 namespace {
@@ -74,6 +75,11 @@ void Application::process_events()
     {
     case page::PageAction::OpenGame:
         m_page = std::make_unique<page::GamePage>();
+        m_page->resize(application_window_resource.getSize());
+        break;
+
+    case page::PageAction::OpenTest:
+        m_page = std::make_unique<page::TestPage>();
         m_page->resize(application_window_resource.getSize());
         break;
 

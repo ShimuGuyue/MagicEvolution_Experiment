@@ -22,6 +22,7 @@ class HomePage : public Page
 {
 private:
     sf::Text m_start_button;    ///< 开始游戏按钮。
+    sf::Text m_test_button;     ///< 测试页面按钮。
     sf::Text m_settings_button; ///< 设置按钮。
     sf::Text m_quit_button;     ///< 退出游戏按钮。
 

@@ -22,6 +22,7 @@ enum class PageAction
 {
     None,
     OpenGame,
+    OpenTest,
     OpenSettings,
     Quit,
 };

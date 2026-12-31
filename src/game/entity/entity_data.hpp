@@ -22,6 +22,7 @@ namespace game::entity {
  */
 struct EntityData
 {
+    int id;                        ///< 实体标识符。
     std::string name;              ///< 名称。
     sf::Vector2f position;         ///< 位置。
     float health;                  ///< 当前生命值。

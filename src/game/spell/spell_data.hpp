@@ -18,6 +18,7 @@ namespace game::spell {
  */
 struct SpellData
 {
+    int id;                   ///< 法术标识符。
     std::string name;         ///< 法术名称。
     std::string type;         ///< 法术类型。
     float       mana_consume; ///< 法力消耗。

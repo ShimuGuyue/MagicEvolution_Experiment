@@ -22,6 +22,7 @@ namespace conf::entity {
  */
 struct EntityConfig
 {
+    int id;                              ///< 实体标识符。
     std::string name;                    ///< 名称。
     float health_max;                    ///< 最大生命值。
     float move_speed;                    ///< 移动速度，单位为像素每秒。
@@ -52,7 +53,6 @@ void init_slime_config();
  * @return 史莱姆配置的只读引用。
  */
 [[nodiscard]] auto slime_config() -> const EntityConfig&;
-
 
 /**
  * @brief 加载所有实体配置。

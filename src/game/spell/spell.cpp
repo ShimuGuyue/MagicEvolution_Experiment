@@ -4,7 +4,11 @@
 
 #include "game/spell/spell.hpp"
 
+#include <optional>
+#include <string_view>
 #include <variant>
+
+#include "conf/spell/spell_config.hpp"
 
 namespace game::spell {
 
@@ -47,6 +51,33 @@ void cast_spell(Spell& spell)
         [](auto& spell_object) -> void
         {
             spell_object.cast();
+        },
+        spell
+    );
+}
+
+auto create_spell_by_id(int id) -> std::optional<Spell>
+{
+    if (conf::spell::spark_config().data.id == id)
+        return Spell{ create_spark() };
+
+    return std::nullopt;
+}
+
+auto create_spell_by_name(std::string_view name) -> std::optional<Spell>
+{
+    if (std::string_view{ conf::spell::spark_config().data.name } == name)
+        return Spell{ create_spark() };
+
+    return std::nullopt;
+}
+
+void set_spell_position(Spell& spell, sf::Vector2f position)
+{
+    std::visit(
+        [position](auto& spell_object) -> void
+        {
+            spell_object.set_position(position);
         },
         spell
     );

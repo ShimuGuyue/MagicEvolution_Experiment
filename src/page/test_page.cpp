@@ -5,16 +5,40 @@
 #include "page/test_page.hpp"
 
 #include <algorithm>
+#include <charconv>
+#include <optional>
+#include <string_view>
+#include <system_error>
+#include <utility>
 
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/View.hpp>
+#include <SFML/System/String.hpp>
 #include <SFML/System/Vector2.hpp>
 
 #include "game/entity/player.hpp"
+#include "game/spell/spell.hpp"
+#include "ui/mouse_cursor.hpp"
 
 namespace {
 
 constexpr sf::Vector2u BasePixelSize{ 512, 320 }; ///< 测试页面基础像素尺寸。
+constexpr std::string_view CreateSpellCommandPrefix{ "create spell " }; ///< 创建法术命令前缀。
+
+/**
+ * @brief 去除字符串首尾空白。
+ * @param text 待处理字符串。
+ * @return 去除空白后的字符串。
+ */
+[[nodiscard]] auto trim(std::string_view text) -> std::string_view
+{
+    constexpr std::string_view Whitespace{ " \t\r\n" };
+    const auto first{ text.find_first_not_of(Whitespace) };
+    if (first == std::string_view::npos)
+        return {};
+    const auto last{ text.find_last_not_of(Whitespace) };
+    return text.substr(first, last - first + 1);
+}
 
 }
 
@@ -29,6 +53,8 @@ TestPage::TestPage()
     , m_inventory_ui()
     , m_input_box()
     , m_clock()
+    , m_spells()
+    , m_window_size()
 { }
 
 void TestPage::update()
@@ -41,11 +67,82 @@ void TestPage::update()
 void TestPage::process_event(const sf::Event& event)
 {
     m_input_box.process_event(event);
+
+    const sf::String submitted_text{ m_input_box.take_submitted_text() };
+    if (!submitted_text.isEmpty())
+    {
+        const sf::U8String utf8_text{ submitted_text.toUtf8() };
+        process_input_command({
+            reinterpret_cast<const char*>(utf8_text.data()),
+            utf8_text.size()
+        });
+    }
+
     m_inventory.process_event(event);
 }
 
 void TestPage::resize(sf::Vector2u window_size)
-{ }
+{
+    m_window_size = window_size;
+}
+
+auto TestPage::window_to_world(sf::Vector2f window_position) const -> sf::Vector2f
+{
+    const auto scale = std::min<uint32_t>(
+        m_window_size.x / BasePixelSize.x,
+        m_window_size.y / BasePixelSize.y
+    );
+    if (scale == 0)
+        return m_player.data().position;
+
+    const sf::Vector2f scale_factor{
+        static_cast<float>(scale),
+        static_cast<float>(scale)
+    };
+    const sf::Vector2f scaled_size{
+        static_cast<float>(BasePixelSize.x) * scale_factor.x,
+        static_cast<float>(BasePixelSize.y) * scale_factor.y
+    };
+    const sf::Vector2f offset{
+        (static_cast<float>(m_window_size.x) - scaled_size.x) / 2.0f,
+        (static_cast<float>(m_window_size.y) - scaled_size.y) / 2.0f
+    };
+    const sf::Vector2f base_size{
+        static_cast<float>(BasePixelSize.x),
+        static_cast<float>(BasePixelSize.y)
+    };
+    return m_player.data().position
+        + (window_position - offset) / static_cast<float>(scale)
+        - base_size / 2.0f;
+}
+
+void TestPage::process_input_command(std::string_view command)
+{
+    if (!command.starts_with(CreateSpellCommandPrefix))
+        return;
+
+    const std::string_view target{ trim(command.substr(CreateSpellCommandPrefix.size())) };
+    if (target.empty())
+        return;
+
+    int id{ 0 };
+    const auto [pointer, error]{
+        std::from_chars(target.data(), target.data() + target.size(), id)
+    };
+    const bool is_id{ error == std::errc{} && pointer == target.data() + target.size() };
+
+    std::optional<game::spell::Spell> spell;
+    if (is_id)
+        spell = game::spell::create_spell_by_id(id);
+    else
+        spell = game::spell::create_spell_by_name(target);
+
+    if (!spell.has_value())
+        return;
+
+    game::spell::set_spell_position(*spell, window_to_world(ui::last_mouse_position()));
+    m_spells.push_back(std::move(*spell));
+}
 
 void TestPage::render(sf::RenderWindow& window) const
 {
@@ -89,6 +186,8 @@ void TestPage::render(sf::RenderWindow& window) const
     world_view.setViewport(viewport);
     window.setView(world_view);
     window.draw(m_background);
+    for (const auto& spell : m_spells)
+        window.draw(game::spell::spell_sprite(spell));
     window.draw(m_player.sprite());
     window.setView(previous_view);
 

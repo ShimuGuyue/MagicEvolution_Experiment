@@ -23,6 +23,7 @@ add_executable(${PROJECT_NAME}
     src/game/entity/player.cpp
     src/game/entity/slime.cpp
     src/game/inventory/inventory.cpp
+    src/game/spell/spell.cpp
     src/game/staff/staff.cpp
     src/game/world/background.cpp
     src/page/page.cpp

@@ -17,6 +17,7 @@ add_executable(${PROJECT_NAME}
     src/conf/conf.cpp
     src/conf/entity/entity_config.cpp
     src/conf/font/ui_font.cpp
+    src/conf/spell/spell_config.cpp
     src/conf/texture/entity_texture.cpp
     src/conf/texture/floor_texture.cpp
     src/game/entity/enemy.cpp

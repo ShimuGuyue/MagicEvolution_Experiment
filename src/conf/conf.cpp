@@ -14,6 +14,7 @@
 
 #include "conf/entity/entity_config.hpp"
 #include "conf/font/ui_font.hpp"
+#include "conf/spell/spell_config.hpp"
 #include "conf/texture/entity_texture.hpp"
 #include "conf/texture/floor_texture.hpp"
 
@@ -58,6 +59,7 @@ void init_all_conf()
 {
     init_executable_path();
     conf::entity::init_all_entity_config();
+    conf::spell::init_all_spell_config();
     conf::font::init_ui_font();
     conf::texture::init_all_entity_texture();
     conf::texture::init_floor_texture();

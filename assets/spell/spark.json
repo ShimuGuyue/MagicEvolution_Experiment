@@ -1,0 +1,10 @@
+{
+    "name": "火花弹",
+    "type": "spell",
+
+    "mana_consume": 5,
+    "power": 3,
+    "speed": 800,
+
+    "texture_path": "spark.png"
+}

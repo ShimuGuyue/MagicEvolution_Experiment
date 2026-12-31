@@ -46,6 +46,14 @@ conf::spell::SpellConfig spark_config_resource;
         std::exit(1);
     }
 
+    // 检查标识字段：id
+    if (!json.contains("id") || !json["id"].is_number_integer())
+    {
+        spdlog::error("加载法术配置失败：配置文件 [{}] 缺少整数字段 [id]。", path.string());
+        std::exit(1);
+    }
+    const int id{ json["id"].get<int>() };
+
     // 检查名称字段：name
     if (!json.contains("name") || !json["name"].is_string())
     {
@@ -126,11 +134,13 @@ conf::spell::SpellConfig spark_config_resource;
 
     return conf::spell::SpellConfig{
         game::spell::SpellData{
+            id,
             name,
             type,
             mana_consume,
             power,
-            speed
+            speed,
+            { 0.0f, 0.0f }
         },
         path.parent_path() / texture_path
     };

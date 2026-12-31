@@ -6,6 +6,7 @@
 
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Vector2.hpp>
 
 #include "game/spell/spell_data.hpp"
 
@@ -50,6 +51,12 @@ public:
      * @return 法术贴图精灵的只读引用。
      */
     [[nodiscard]] auto sprite() const -> const sf::Sprite&;
+
+    /**
+     * @brief 设置法术位置。
+     * @param position 法术位置。
+     */
+    void set_position(sf::Vector2f position);
 
     /**
      * @brief 施法。

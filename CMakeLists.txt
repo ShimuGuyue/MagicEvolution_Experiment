@@ -21,6 +21,7 @@ add_executable(${PROJECT_NAME}
     src/conf/texture/entity_texture.cpp
     src/conf/texture/floor_texture.cpp
     src/conf/texture/spell_texture.cpp
+    src/debug/command.cpp
     src/game/entity/enemy.cpp
     src/game/entity/player.cpp
     src/game/entity/slime.cpp
@@ -32,8 +33,11 @@ add_executable(${PROJECT_NAME}
     src/page/page.cpp
     src/page/home_page.cpp
     src/page/game_page.cpp
+    src/page/test_page.cpp
     src/page/settings_page.cpp
+    src/ui/input_box.cpp
     src/ui/inventory_ui.cpp
+    src/ui/mouse_cursor.cpp
     src/ui/ui.cpp
 )
 

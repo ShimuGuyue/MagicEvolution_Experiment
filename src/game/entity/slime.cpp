@@ -51,6 +51,7 @@ auto create_slime_data(sf::Vector2f position) -> EntityData
 {
     const auto& config{ conf::entity::slime_config() };
     return {
+        config.id,
         config.name,
         position,
         config.health_max,

@@ -31,12 +31,20 @@ namespace ui {
 
 InputBox::InputBox()
     : m_text()
+    , m_submitted_text()
     , m_is_open(false)
 { }
 
 auto InputBox::is_open() const -> bool
 {
     return m_is_open;
+}
+
+auto InputBox::take_submitted_text() -> sf::String
+{
+    sf::String submitted_text{ m_submitted_text };
+    m_submitted_text.clear();
+    return submitted_text;
 }
 
 void InputBox::process_event(const sf::Event& event)
@@ -48,7 +56,10 @@ void InputBox::process_event(const sf::Event& event)
         {
             m_is_open = !m_is_open;
             if (!m_is_open)
+            {
+                m_submitted_text = m_text;
                 m_text.clear();
+            }
             return;
         }
         if (key_released->code == sf::Keyboard::Key::Escape)

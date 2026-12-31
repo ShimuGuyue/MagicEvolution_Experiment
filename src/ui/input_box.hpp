@@ -25,8 +25,9 @@ namespace ui {
 class InputBox
 {
 private:
-    sf::String m_text; ///< 输入内容。
-    bool m_is_open;    ///< 输入框是否处于打开状态。
+    sf::String m_text;           ///< 输入内容。
+    sf::String m_submitted_text; ///< 待处理的提交内容。
+    bool m_is_open;              ///< 输入框是否处于打开状态。
 
 public:
     /**
@@ -41,6 +42,12 @@ public:
      * @return false 输入框已关闭。
      */
     [[nodiscard]] auto is_open() const -> bool;
+
+    /**
+     * @brief 获取并清除待处理的提交内容。
+     * @return 按 Enter 关闭输入框时提交的内容；没有提交时为空。
+     */
+    [[nodiscard]] auto take_submitted_text() -> sf::String;
 
     /**
      * @brief 处理事件。

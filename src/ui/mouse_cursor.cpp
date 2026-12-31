@@ -22,6 +22,7 @@ constexpr std::uint32_t CursorSize{ 35 };     ///< 鼠标指针贴图边长。
 constexpr std::uint32_t CursorHotspot{ 17 };  ///< 鼠标指针热点坐标。
 
 sf::Texture mouse_cursor_texture_resource; ///< 唯一的鼠标指针贴图对象。
+sf::Vector2f last_mouse_position_resource{ 0.0f, 0.0f }; ///< 最近一次记录的鼠标指针位置。
 
 /**
  * @brief 在图片上填充矩形。
@@ -84,10 +85,16 @@ void init_mouse_cursor()
 auto mouse_position(const sf::RenderWindow& window) -> sf::Vector2f
 {
     const sf::Vector2i position{ sf::Mouse::getPosition(window) };
-    return {
+    last_mouse_position_resource = {
         static_cast<float>(position.x),
         static_cast<float>(position.y)
     };
+    return last_mouse_position_resource;
+}
+
+auto last_mouse_position() -> sf::Vector2f
+{
+    return last_mouse_position_resource;
 }
 
 void hide_system_mouse_cursor(sf::RenderWindow& window)

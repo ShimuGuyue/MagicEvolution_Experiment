@@ -27,6 +27,13 @@ void init_mouse_cursor();
 [[nodiscard]] auto mouse_position(const sf::RenderWindow& window) -> sf::Vector2f;
 
 /**
+ * @brief 获取最近一次记录的鼠标指针窗口位置。
+ * @details 位置由 mouse_position(window) 更新，供无法访问窗口的页面查询。
+ * @return 鼠标指针位置。
+ */
+[[nodiscard]] auto last_mouse_position() -> sf::Vector2f;
+
+/**
  * @brief 隐藏系统鼠标指针。
  * @details 调用后由 render_mouse_cursor() 负责绘制窗口内的鼠标指针。
  * @param window 目标窗口。

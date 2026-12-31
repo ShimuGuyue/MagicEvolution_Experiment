@@ -10,6 +10,7 @@
 #include "game/inventory/inventory.hpp"
 #include "game/world/background.hpp"
 #include "page/page.hpp"
+#include "ui/input_box.hpp"
 #include "ui/inventory_ui.hpp"
 
 /**
@@ -30,6 +31,7 @@ private:
     game::world::Background m_background;       ///< 游戏背景。
     game::inventory::Inventory m_inventory;     ///< 背包。
     ui::InventoryUI m_inventory_ui;             ///< 背包界面。
+    ui::InputBox m_input_box;                   ///< 输入框。
     sf::Clock m_clock;                          ///< 测试页面更新时钟。
 
 public:

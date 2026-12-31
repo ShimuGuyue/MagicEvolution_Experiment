@@ -27,17 +27,20 @@ TestPage::TestPage()
     , m_background()
     , m_inventory()
     , m_inventory_ui()
+    , m_input_box()
     , m_clock()
 { }
 
 void TestPage::update()
 {
     const float delta_time{ m_clock.restart().asSeconds() };
-    m_player.move(delta_time);
+    if (!m_input_box.is_open())
+        m_player.move(delta_time);
 }
 
 void TestPage::process_event(const sf::Event& event)
 {
+    m_input_box.process_event(event);
     m_inventory.process_event(event);
 }
 
@@ -91,6 +94,7 @@ void TestPage::render(sf::RenderWindow& window) const
 
     if (m_inventory.is_open())
         m_inventory_ui.render(window, offset, scale);
+    m_input_box.render(window, offset, scale);
 }
 
 }

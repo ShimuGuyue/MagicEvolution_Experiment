@@ -5,6 +5,7 @@
 #pragma once
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Vector2.hpp>
 
 /**
  * @namespace ui
@@ -16,6 +17,14 @@ namespace ui {
  * @brief 初始化鼠标指针资源。
  */
 void init_mouse_cursor();
+
+/**
+ * @brief 获取鼠标指针在窗口中的位置。
+ * @details 返回窗口坐标系下的像素位置，不受页面视图缩放与滚动影响。
+ * @param window 目标窗口。
+ * @return 鼠标指针位置。
+ */
+[[nodiscard]] auto mouse_position(const sf::RenderWindow& window) -> sf::Vector2f;
 
 /**
  * @brief 隐藏系统鼠标指针。

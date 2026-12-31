@@ -81,6 +81,15 @@ void init_mouse_cursor()
     mouse_cursor_texture_resource = make_mouse_cursor_texture();
 }
 
+auto mouse_position(const sf::RenderWindow& window) -> sf::Vector2f
+{
+    const sf::Vector2i position{ sf::Mouse::getPosition(window) };
+    return {
+        static_cast<float>(position.x),
+        static_cast<float>(position.y)
+    };
+}
+
 void hide_system_mouse_cursor(sf::RenderWindow& window)
 {
     window.setMouseCursorVisible(false);
@@ -88,19 +97,19 @@ void hide_system_mouse_cursor(sf::RenderWindow& window)
 
 void render_mouse_cursor(sf::RenderWindow& window)
 {
-    const sf::Vector2i mouse_position{ sf::Mouse::getPosition(window) };
+    const sf::Vector2f position{ mouse_position(window) };
     const sf::Vector2u window_size{ window.getSize() };
-    if (mouse_position.x < 0 || mouse_position.y < 0
-        || static_cast<std::uint32_t>(mouse_position.x) >= window_size.x
-        || static_cast<std::uint32_t>(mouse_position.y) >= window_size.y)
+    if (position.x < 0.0f || position.y < 0.0f
+        || position.x >= static_cast<float>(window_size.x)
+        || position.y >= static_cast<float>(window_size.y))
     {
         return;
     }
 
     sf::Sprite sprite{ mouse_cursor_texture_resource };
     sprite.setPosition({
-        static_cast<float>(mouse_position.x) - static_cast<float>(CursorHotspot),
-        static_cast<float>(mouse_position.y) - static_cast<float>(CursorHotspot)
+        position.x - static_cast<float>(CursorHotspot),
+        position.y - static_cast<float>(CursorHotspot)
     });
 
     const sf::View previous_view{ window.getView() };

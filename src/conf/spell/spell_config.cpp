@@ -139,7 +139,8 @@ conf::spell::SpellConfig spark_config_resource;
             type,
             mana_consume,
             power,
-            speed
+            speed,
+            { 0.0f, 0.0f }
         },
         path.parent_path() / texture_path
     };

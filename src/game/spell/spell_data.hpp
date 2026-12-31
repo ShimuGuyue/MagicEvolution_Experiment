@@ -6,6 +6,8 @@
 
 #include <string>
 
+#include <SFML/System/Vector2.hpp>
+
 /**
  * @namespace game::spell
  * @brief 法术相关类。
@@ -24,6 +26,7 @@ struct SpellData
     float       mana_consume; ///< 法力消耗。
     float       power;        ///< 威力。
     float       speed;        ///< 速度，单位为像素每秒。
+    sf::Vector2f position;    ///< 位置。
 };
 
 }

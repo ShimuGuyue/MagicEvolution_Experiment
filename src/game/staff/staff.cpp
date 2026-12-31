@@ -1,10 +1,10 @@
 /**
- * @file game/magic/staff.cpp
+ * @file game/staff/staff.cpp
  */
 
-#include "game/magic/staff.hpp"
+#include "game/staff/staff.hpp"
 
-namespace game::magic {
+namespace game::staff {
 
 Staff::Staff(StaffData data) : m_data(data)
 { }

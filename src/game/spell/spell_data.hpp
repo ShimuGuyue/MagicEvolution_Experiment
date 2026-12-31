@@ -1,5 +1,5 @@
 /**
- * @file game/magic/spell_data.hpp
+ * @file game/spell/spell_data.hpp
  */
 
 #pragma once
@@ -7,10 +7,10 @@
 #include <string>
 
 /**
- * @namespace game::magic
- * @brief 法术与法杖相关类。
+ * @namespace game::spell
+ * @brief 法术相关类。
  */
-namespace game::magic {
+namespace game::spell {
 
 /**
  * @struct SpellData

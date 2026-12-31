@@ -20,6 +20,7 @@ add_executable(${PROJECT_NAME}
     src/conf/spell/spell_config.cpp
     src/conf/texture/entity_texture.cpp
     src/conf/texture/floor_texture.cpp
+    src/conf/texture/spell_texture.cpp
     src/game/entity/enemy.cpp
     src/game/entity/player.cpp
     src/game/entity/slime.cpp

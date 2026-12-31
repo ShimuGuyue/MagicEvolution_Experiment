@@ -17,6 +17,7 @@
 #include "conf/spell/spell_config.hpp"
 #include "conf/texture/entity_texture.hpp"
 #include "conf/texture/floor_texture.hpp"
+#include "conf/texture/spell_texture.hpp"
 
 namespace {
 
@@ -63,6 +64,7 @@ void init_all_conf()
     conf::font::init_ui_font();
     conf::texture::init_all_entity_texture();
     conf::texture::init_floor_texture();
+    conf::texture::init_all_spell_texture();
 }
 
 }

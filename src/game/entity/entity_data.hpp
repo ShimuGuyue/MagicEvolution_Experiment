@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <string>
+
 #include <SFML/System/Vector2.hpp>
 
 #include "game/entity/faction.hpp"
@@ -20,6 +22,7 @@ namespace game::entity {
  */
 struct EntityData
 {
+    std::string name;              ///< 名称。
     sf::Vector2f position;         ///< 位置。
     float health;                  ///< 当前生命值。
     float health_max;              ///< 最大生命值。

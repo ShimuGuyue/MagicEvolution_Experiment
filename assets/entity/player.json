@@ -1,6 +1,9 @@
 {
+    "name": "玩家",
+    "faction": "Human",
+
     "health_max": 100.0,
     "move_speed": 100.0,
-    "faction": "Human",
+
     "texture_path": "player.png"
 }

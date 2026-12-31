@@ -1,6 +1,9 @@
 {
+    "name": "史莱姆",
+    "faction": "Monster",
+
     "health_max": 100.0,
     "move_speed": 30.0,
-    "faction": "Monster",
+
     "texture_path": "slime.png"
 }

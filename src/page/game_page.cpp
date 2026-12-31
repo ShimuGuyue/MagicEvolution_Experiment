@@ -16,7 +16,7 @@
 
 namespace {
 
-inline constexpr sf::Vector2u BasePixelSize{ 512, 320 }; ///< 游戏页面基础像素尺寸。
+constexpr sf::Vector2u BasePixelSize{ 512, 320 }; ///< 游戏页面基础像素尺寸。
 
 }
 
@@ -28,6 +28,8 @@ GamePage::GamePage()
     : m_player(game::entity::create_player_data())
     , m_background()
     , m_enemies()
+    , m_inventory()
+    , m_inventory_ui()
     , m_clock()
     , m_spawn_elapsed(0.0f)
 {
@@ -65,7 +67,9 @@ void GamePage::update()
 }
 
 void GamePage::process_event(const sf::Event& event)
-{ }
+{
+    m_inventory.process_event(event);
+}
 
 void GamePage::resize(sf::Vector2u window_size)
 { }
@@ -124,6 +128,9 @@ void GamePage::render(sf::RenderWindow& window) const
     }
     window.draw(m_player.sprite());
     window.setView(previous_view);
+
+    if (m_inventory.is_open())
+        m_inventory_ui.render(window, offset, scale);
 }
 
 }

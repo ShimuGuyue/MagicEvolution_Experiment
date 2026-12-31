@@ -67,6 +67,19 @@ conf::entity::EntityConfig slime_config_resource;
         std::exit(1);
     }
 
+    // 检查名称字段：name
+    if (!json.contains("name") || !json["name"].is_string())
+    {
+        spdlog::error("加载实体配置失败：配置文件 [{}] 缺少字符串字段 [name]。", path.string());
+        std::exit(1);
+    }
+    const auto name{ json["name"].get<std::string>() };
+    if (name.empty())
+    {
+        spdlog::error("加载实体配置失败：配置文件 [{}] 的 [name] 字段不能为空。", path.string());
+        std::exit(1);
+    }
+
     // 检查最大生命值字段：health_max
     if (!json.contains("health_max") || !json["health_max"].is_number())
     {
@@ -116,6 +129,7 @@ conf::entity::EntityConfig slime_config_resource;
     }
 
     return conf::entity::EntityConfig{
+        name,
         health_max,
         move_speed,
         faction,

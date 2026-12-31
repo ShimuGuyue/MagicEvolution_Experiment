@@ -5,6 +5,7 @@
 #pragma once
 
 #include <filesystem>
+#include <string>
 
 #include "game/entity/faction.hpp"
 
@@ -21,6 +22,7 @@ namespace conf::entity {
  */
 struct EntityConfig
 {
+    std::string name;                    ///< 名称。
     float health_max;                    ///< 最大生命值。
     float move_speed;                    ///< 移动速度，单位为像素每秒。
     game::entity::Faction faction;       ///< 阵营。

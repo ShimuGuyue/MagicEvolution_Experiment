@@ -25,9 +25,9 @@ using Enemy = std::variant<
     game::entity::Slime
 >;
 
-inline constexpr float EnemySpawnInterval{ 0.5f }; ///< 敌人生成间隔，所有敌人类型共用，单位为秒。
-inline constexpr float EnemySpawnMargin{ 32.0f }; ///< 敌人生成位置超出屏幕的距离，所有敌人类型共用，单位为像素。
-inline constexpr std::size_t MaxEnemyCount{ 100 }; ///< 敌人总数量上限，所有敌人类型共用。
+constexpr float EnemySpawnInterval{ 0.5f }; ///< 敌人生成间隔，所有敌人类型共用，单位为秒。
+constexpr float EnemySpawnMargin{ 32.0f }; ///< 敌人生成位置超出屏幕的距离，所有敌人类型共用，单位为像素。
+constexpr std::size_t MaxEnemyCount{ 100 }; ///< 敌人总数量上限，所有敌人类型共用。
 
 /**
  * @brief 创建敌人对象。

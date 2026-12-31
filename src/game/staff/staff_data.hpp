@@ -1,14 +1,14 @@
 /**
- * @file game/magic/staff_data.hpp
+ * @file game/staff/staff_data.hpp
  */
 
 #pragma once
 
 /**
- * @namespace game::magic
- * @brief 法术与法杖相关类。
+ * @namespace game::staff
+ * @brief 法杖相关类。
  */
-namespace game::magic {
+namespace game::staff {
 
 /**
  * @struct StaffData

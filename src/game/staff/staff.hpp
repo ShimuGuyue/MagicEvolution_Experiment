@@ -1,16 +1,16 @@
 /**
- * @file game/magic/staff.hpp
+ * @file game/staff/staff.hpp
  */
 
 #pragma once
 
-#include "game/magic/staff_data.hpp"
+#include "game/staff/staff_data.hpp"
 
 /**
- * @namespace game::magic
- * @brief 法术与法杖相关类。
+ * @namespace game::staff
+ * @brief 法杖相关类。
  */
-namespace game::magic {
+namespace game::staff {
 
 /**
  * @class Staff

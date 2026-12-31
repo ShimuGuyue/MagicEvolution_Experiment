@@ -67,6 +67,7 @@ auto create_player_data() -> EntityData
 {
     const auto& config{ conf::entity::player_config() };
     return {
+        config.name,
         { 0.0f, 0.0f },
         config.health_max,
         config.health_max,

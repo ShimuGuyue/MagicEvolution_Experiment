@@ -17,17 +17,24 @@ add_executable(${PROJECT_NAME}
     src/conf/conf.cpp
     src/conf/entity/entity_config.cpp
     src/conf/font/ui_font.cpp
+    src/conf/spell/spell_config.cpp
     src/conf/texture/entity_texture.cpp
     src/conf/texture/floor_texture.cpp
+    src/conf/texture/spell_texture.cpp
     src/game/entity/enemy.cpp
     src/game/entity/player.cpp
     src/game/entity/slime.cpp
-    src/game/magic/staff.cpp
+    src/game/inventory/inventory.cpp
+    src/game/spell/spell.cpp
+    src/game/spell/spark.cpp
+    src/game/staff/staff.cpp
     src/game/world/background.cpp
     src/page/page.cpp
     src/page/home_page.cpp
     src/page/game_page.cpp
     src/page/settings_page.cpp
+    src/ui/inventory_ui.cpp
+    src/ui/ui.cpp
 )
 
 target_include_directories(${PROJECT_NAME}
